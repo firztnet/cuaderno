@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1f4e79">
+<meta name="theme-color" content="#4338ca">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="icono-digesto.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icono-180.png">
-<meta name="apple-mobile-web-app-title" content="Digesto">
+<link rel="icon" href="icono-campus.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-campus-180.png">
+<meta name="apple-mobile-web-app-title" content="Campus">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Digesto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,6 +90,8 @@
 :root[data-skin="gamer"] .maxim q{font-style:normal}
 /* ---------- Estilo A + C (claro y oscuro). Los temas Rosa y Gamer conservan el suyo ---------- */
 :root:not([data-skin]){--r:14px}
+.hglyph{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1;color:var(--accent)}
+.seal{font-variant-ligatures:none}
 :root:not([data-skin]) h1{font-weight:700;letter-spacing:-.02em}
 :root:not([data-skin]) h2{font-weight:700;font-size:17px;letter-spacing:-.01em}
 :root:not([data-skin]) .brand,:root:not([data-skin]) .topbar{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
@@ -1203,6 +1205,23 @@ const packId=()=>S&&S.profile&&PACKS[S.profile.pack]?S.profile.pack:"derecho";
 function packOf(id){const p=PACKS[id]||PACKS.derecho,b=p.base?PACKS[p.base]:null;return b?{...b,...p,ideas:p.ideas||b.ideas,fuentes:p.fuentes||b.fuentes,demo:p.demo||b.demo,cards:p.cards||b.cards}:p}
 const PACK=()=>packOf(packId());
 const isPersonal=()=>!!(S&&S.profile&&S.profile.mode==="personal");
+/* ---------- MARCAS: Digesto es la de Derecho; cada familia de carreras tiene la suya ---------- */
+const MARCAS={derecho:["Digesto","§"],ade:["Balance","€"],psicologia:["Psique","Ψ"],medicina:["Galeno","℞"],enfermeria:["Vital","+"],salud:["Pulso","∿"],
+ informatica:["Kernel","{}"],educacion:["Pizarra","Aa"],sociales:["Ágora","Á"],ingenieria:["Plano","△"],ciencias:["Átomo","∂"],artes:["Musa","&"],fp:["Taller","◆"],personal:["Órbita","◐"]};
+const MARCA_BASE=["Campus","C"];
+function marcaOf(pr){if(!pr||!pr.done)return null;if(pr.mode==="personal")return MARCAS.personal;const k=pr.pack||"";return MARCAS[k]||(k.startsWith("fp")?MARCAS.fp:MARCAS[PACKS[k]&&PACKS[k].base]||MARCAS.sociales)}
+var BR="Digesto",BRS="§";
+function brandFix(x){return BR!=="Digesto"&&x&&x.indexOf("Digesto")>=0?x.replace(/Digesto/g,BR):x}
+let HOME_SVG="";
+/* Aplica el nombre y el símbolo en toda la web; se recuerda en el dispositivo para la pantalla de acceso */
+function applyBrand(){let m=marcaOf(S&&S.profile);if(m){try{localStorage.setItem("digesto-marca",JSON.stringify(m))}catch(e){}}
+ else{try{m=JSON.parse(localStorage.getItem("digesto-marca")||"null")}catch(e){}if(!Array.isArray(m)||m.length!==2)m=MARCA_BASE}
+ if(m[0]===BR&&m[1]===BRS&&document.title===brandFix(TITLE))return;
+ if(typeof untranslate==="function")untranslate(document.body);BR=m[0];BRS=m[1];
+ document.title=brandFix(TITLE);
+ document.querySelectorAll(".topbar,#side .brand").forEach(el=>{const t=el.firstChild;if(t&&t.nodeType===3)t.data=BR});
+ const h=document.getElementById("home");if(h){if(!HOME_SVG)HOME_SVG=h.innerHTML;h.innerHTML=BR==="Digesto"?HOME_SVG:`<span class="hglyph" aria-hidden="true">${BRS}</span>`}
+ if(typeof trNode==="function")trNode(document.body)}
 const ccaa=()=>S&&S.profile&&CCAA[S.profile.ccaa]?S.profile.ccaa:"MD";
 function profLabel(){const p=S&&S.profile;if(!p||!p.done)return "Tu cuaderno";if(p.mode==="personal")return p.oficio||"Agenda personal";return p.carrera||PACK().n}
 function findStudy(txt,mode){const f=fold(txt.trim());if(!f)return null;const L=mode==="fp"?CICLOS.map(([n,p])=>[n,p,""]):CARRERAS;return L.find(x=>fold(x[0])===f)||null}
@@ -1377,7 +1396,7 @@ function mergeState(remote,local){
 let PENDING=null;
 /* La sesión ha caducado o se cerró desde fuera: se pide entrar de nuevo sin perder lo que estaba sin guardar */
 function sessionLost(){if(!OPEN)return;exitDemo(true);flushNote();PENDING=dirty?{uid:UID,S}:null;
- OPEN=false;clearTimeout(idle);clearTimeout(pushT);setMenu(false);closeNotif();if(dlg.open)dlg.close();P.len=25;resetP();R=null;endMock();S=emptyState();main.innerHTML="";document.title=TITLE;
+ OPEN=false;clearTimeout(idle);clearTimeout(pushT);setMenu(false);closeNotif();if(dlg.open)dlg.close();P.len=25;resetP();R=null;endMock();S=emptyState();main.innerHTML="";document.title=brandFix(TITLE);
  gateCloudLogin("Tu sesión ha caducado. Vuelve a entrar para seguir donde estabas.")}
 function setSync(t){const e=$("#syncSt");if(e)e.textContent=t}
 async function pull(first){
@@ -1429,7 +1448,7 @@ let MORE=[];
 function navItems(){const cli=!S.profile||S.profile.clientes!==false;
  if(isPersonal())return [["pro:hoy","Hoy","hoy"],["pro:cal","Calendario","calendario"],...(cli?[["pro:clientes","Clientes","clientes"]]:[]),["pro:tareas","Tareas","tareas"],["pro:notas","Notas","notasp"],...(cli?[["pro:horas","Horas","horas"]]:[]),["cv","Currículum","cv"],["ayuda","Ayuda","ayuda"],["ajustes","Ajustes","ajustes"]];
  return [["hoy","Hoy","hoy"],["temas","Temas","temas","c-temas"],["fichas","Fichas","fichas","c-fichas"],["notas","Calificaciones","notas"],["eventos","Agenda","eventos","c-eventos"],["calendario","Calendario","calendario"],...(showHitos()?[["hitos","Hitos","hitos"]]:[]),["enlaces","Enlaces","enlaces","c-enlaces"],["ayuda","Ayuda","ayuda"],["ajustes","Ajustes","ajustes"]]}
-function buildNav(){const pe=isPersonal(),cli=!S.profile||S.profile.clientes!==false;
+function buildNav(){applyBrand();const pe=isPersonal(),cli=!S.profile||S.profile.clientes!==false;
  MORE=pe?["pro:notas","pro:horas","cv","ayuda","ajustes"].concat(cli?[]:["pro:tareas"]):["notas","calendario","hitos","enlaces","cv","ayuda","ajustes"];
  $("#nav").innerHTML=navItems().map(([k,l,ic,c])=>{const [v,tab]=k.split(":");
   return `<button data-v="${tab?"pro":v}" ${tab?`data-tab="${tab}"`:""} class="${MORE.includes(k)?"in-more":""}"><span class="nx">${ico(ic)}<span>${l}</span></span>${c?`<span class="count" id="${c}"></span>`:""}</button>`}).join("")
@@ -1639,18 +1658,18 @@ function tr(s){if(LANG!=="en"||!s)return s;const k=s.replace(/\s+/g," ").trim();
  if(out===undefined||out===k)return s;const lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0];return lead+out+tail}
 const TR_SKIP='script,style,textarea,.ed,.cq,.ca,[translate="no"]', TR_ATTR=["placeholder","aria-label","title"];
 const ORIG=new WeakMap();
-function trText(n){if(n.parentElement&&n.parentElement.closest(TR_SKIP))return;const base=ORIG.has(n)?ORIG.get(n):n.data,t=tr(base);if(t!==n.data){if(!ORIG.has(n))ORIG.set(n,n.data);n.data=t}}
-function trAttrs(el){if(el.closest(TR_SKIP))return;TR_ATTR.forEach(a=>{const v=el.getAttribute(a);if(!v)return;const t=tr(v);if(t!==v){el.setAttribute("data-es-"+a,v);el.setAttribute(a,t)}})}
-function trNode(root){if(LANG!=="en")return;if(root.nodeType===3)return trText(root);if(root.nodeType!==1)return;
+function trText(n){if(n.parentElement&&n.parentElement.closest(TR_SKIP))return;const base=ORIG.has(n)?ORIG.get(n):n.data,t=brandFix(tr(base));if(t!==n.data){if(!ORIG.has(n))ORIG.set(n,n.data);n.data=t}}
+function trAttrs(el){if(el.closest(TR_SKIP))return;TR_ATTR.forEach(a=>{const v=el.getAttribute(a);if(!v)return;const t=brandFix(tr(v));if(t!==v){el.setAttribute("data-es-"+a,v);el.setAttribute(a,t)}})}
+function trNode(root){if(LANG!=="en"&&BR==="Digesto")return;if(root.nodeType===3)return trText(root);if(root.nodeType!==1)return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(trText);
  [root,...root.querySelectorAll("[placeholder],[aria-label],[title]")].forEach(el=>el.nodeType===1&&trAttrs(el))}
 function untranslate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(ORIG.has(n)){n.data=ORIG.get(n);ORIG.delete(n)}}
  root.querySelectorAll("*").forEach(el=>TR_ATTR.forEach(a=>{const k="data-es-"+a;if(el.hasAttribute(k)){el.setAttribute(a,el.getAttribute(k));el.removeAttribute(k)}}))}
-new MutationObserver(ms=>{if(LANG!=="en")return;ms.forEach(m=>{if(m.type==="attributes"){const el=m.target,v=el.getAttribute(m.attributeName);if(v&&tr(v)!==v)trAttrs(el)}else m.addedNodes.forEach(trNode)})})
+new MutationObserver(ms=>{if(LANG!=="en"&&BR==="Digesto")return;ms.forEach(m=>{if(m.type==="attributes"){const el=m.target,v=el.getAttribute(m.attributeName);if(v&&brandFix(tr(v))!==v)trAttrs(el)}else m.addedNodes.forEach(trNode)})})
  .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:TR_ATTR});
 function paintLangBtn(){const b=$("#langBtn");b.textContent=LANG==="en"?"ES":"EN";const l=LANG==="en"?"Cambiar a español":"Switch to English";b.setAttribute("aria-label",l);b.title=l}
 function setLang(l){LANG=l;try{localStorage.setItem("digesto-idioma",l)}catch(e){}document.documentElement.lang=l;paintLangBtn();
- if(l==="en")trNode(document.body);else untranslate(document.body);
+ if(l==="en")trNode(document.body);else{untranslate(document.body);trNode(document.body)}
  if(OPEN&&!dlg.open)render()}
 document.documentElement.lang=LANG;paintLangBtn();$("#langBtn").onclick=()=>setLang(LANG==="en"?"es":"en");
 if(LANG==="en")trNode(document.body);
@@ -1797,7 +1816,7 @@ function vHoy(){
  ${alertCards()}
  ${showHitos()?hoyHito():""}
  ${metasPanel()}
- <div class="maxim"><div class="seal">§</div><div><div class="eyebrow">${PACK().frase||"Idea del día"}</div><q ${PACK().latin?'lang="la"':""}>${m[0]}</q><p>${m[1]}</p></div></div>
+ <div class="maxim"><div class="seal">${esc(BRS)}</div><div><div class="eyebrow">${PACK().frase||"Idea del día"}</div><q ${PACK().latin?'lang="la"':""}>${m[0]}</q><p>${m[1]}</p></div></div>
  <div class="stats">
   <div class="stat"><b>${pct}%</b><span>temario dominado</span><div class="bar"><i style="width:${pct}%"></i></div></div>
   <div class="stat"><b>${st}</b><span>${st===1?"día seguido":"días seguidos"} estudiando</span></div>
@@ -2481,7 +2500,7 @@ function vCV(){
   $("#cvPrint").onclick=()=>{document.title="CV "+cvName();window.print()};
   $("#cvWord").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",cvDoc()],{type:"application/msword"}));a.download="CV "+cvName()+".doc";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("Descargado. Ábrelo con Word para retocarlo.")}}
 }
-window.addEventListener("afterprint",()=>{document.title=TITLE});
+window.addEventListener("afterprint",()=>{document.title=brandFix(TITLE)});
 /* Versión sencilla del CV que Word abre y deja editar */
 function cvDoc(){const c=S.cv,a=c.accent,sk=cvSkillList(),h=t=>`<h2>${t}</h2>`;
  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>CV ${esc(cvName())}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#1b2430}h1{font-size:26pt;color:${a};margin:0}h2{font-size:11pt;color:${a};text-transform:uppercase;letter-spacing:1pt;border-bottom:1px solid ${a};margin:14pt 0 4pt}p{margin:0 0 3pt}.m{color:#555555}ul{margin:2pt 0 6pt}</style></head><body>
@@ -2655,7 +2674,7 @@ const P={len:25,left:25*60,run:false,end:0,tm:null,ac:null};
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function paintP(){const el=$("#ptime");if(el)el.textContent=fmt(P.left);const rg=$("#pring");if(rg)rg.style.strokeDashoffset=(301.6*(1-P.left/(P.len*60))).toFixed(1);const b=$("#pgo");if(b)b.textContent=P.run?"Pausar":P.left<P.len*60?"Seguir":"Empezar";
  const mini=$("#mini"),on=P.run||P.left<P.len*60;mini.hidden=!on;mini.textContent=(P.len===5?"Descanso ":"Estudio ")+fmt(P.left)+(P.run?"":" (pausa)");
- document.title=P.run?fmt(P.left)+" · Digesto":TITLE}
+ document.title=P.run?fmt(P.left)+" · "+BR:brandFix(TITLE)}
 function startP(){try{P.ac=P.ac||new (window.AudioContext||window.webkitAudioContext)();P.ac.resume()}catch(e){}
  P.run=true;P.end=Date.now()+P.left*1000;clearInterval(P.tm);P.tm=setInterval(tickP,500);paintP()}
 function tickP(){P.left=Math.max(0,Math.round((P.end-Date.now())/1000));paintP();if(P.left<=0)finishP()}
@@ -3456,7 +3475,7 @@ function finishWizard(demo){
 const gate=$("#gate"), app=$("#app");
 function gateShow(html,onSubmit){
  app.hidden=true;gate.hidden=false;
- gate.innerHTML=`<form class="gate-card" id="gateForm" aria-label="Acceso a Digesto"><div class="ghead"><div class="seal">§</div><div class="brand" style="padding:0">Digesto<small>Estudios y agenda</small></div></div>${html}</form>`;
+ gate.innerHTML=`<form class="gate-card" id="gateForm" aria-label="Acceso a Digesto"><div class="ghead"><div class="seal">${esc(BRS)}</div><div class="brand" style="padding:0">Digesto<small>Estudios y agenda</small></div></div>${html}</form>`;
  pwToggles(gate);
  const f=$("#gateForm");
  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector("[type=submit]"),txt=b.textContent,err=$("#gerr");if(b.dataset.busy)return;b.dataset.busy=1;b.textContent="Un momento…";err.textContent="";
@@ -3490,7 +3509,7 @@ function gateLogin(lk){gateShow(`
 function unlock(){OPEN=true;try{history.replaceState(null,"","#hoy")}catch(e){}if(S.theme&&S.theme!==THEME){THEME=S.theme;try{localStorage.setItem("cuaderno-tema",THEME)}catch(e){}applyTheme(THEME)}else if(!S.theme)S.theme=THEME;gate.hidden=true;gate.innerHTML="";app.hidden=false;buildNav();view="hoy";if(!S.profile.done&&!DEMO){poke();return startWizard()}render();poke()}
 async function lock(){if(!OPEN)return;exitDemo(true);flushNote();OPEN=false;clearTimeout(idle);
  if(CLOUD){clearTimeout(pushT);if(dirty)await push().catch(()=>{});await sb.auth.signOut({scope:"local"}).catch(()=>{})}else await chain;
- setMenu(false);closeNotif();if(dlg.open)dlg.close();P.len=25;resetP();R=null;endMock();CK=null;UID=null;S=emptyState();main.innerHTML="";document.title=TITLE;
+ setMenu(false);closeNotif();if(dlg.open)dlg.close();P.len=25;resetP();R=null;endMock();CK=null;UID=null;S=emptyState();main.innerHTML="";document.title=brandFix(TITLE);
  if(CLOUD)return gateCloudLogin("");
  const lk=readLock();lk?gateLogin(lk):gateSetup()}
 
@@ -3571,10 +3590,11 @@ window.addEventListener("online",()=>{if(CLOUD&&OPEN&&dirty)flush()});
 let idle=null;
 function poke(){clearTimeout(idle);if(OPEN&&!(CLOUD&&keep()))idle=setTimeout(()=>P.run?poke():lock(),20*60e3)}
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,poke,{passive:true}));
+applyBrand();
 $("#lockBtn").onclick=lock;
 $("#modeBtn").onclick=toggleMode;paintModeBtn();matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",paintModeBtn);
 if(CLOUD)bootCloud();
-else if(!window.crypto?.subtle)gate.innerHTML=`<div class="gate-card"><div class="seal">§</div><h1>Abre Digesto por https</h1><p class="sub">Para cifrar tus datos, el navegador exige una dirección segura (https) o abrir el archivo directamente desde tu ordenador.</p></div>`;
+else if(!window.crypto?.subtle)gate.innerHTML=`<div class="gate-card"><div class="seal">${esc(BRS)}</div><h1>Abre Digesto por https</h1><p class="sub">Para cifrar tus datos, el navegador exige una dirección segura (https) o abrir el archivo directamente desde tu ordenador.</p></div>`;
 else{const lk=readLock();lk?gateLogin(lk):gateSetup()}
 </script>
 </body>
