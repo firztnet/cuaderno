@@ -433,6 +433,7 @@ button.status::after{content:"";position:absolute;inset:-13px}
 #searchBtn{right:76px}
 #langBtn{right:128px;font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.06em}
 #helpBtn{right:180px;font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1}
+#modeBtn{right:232px}
 /* Ayuda */
 .hsec summary{font-family:var(--f-display);font-size:19px}
 .hsec p{margin:10px 0 8px;max-width:68ch}
@@ -455,6 +456,7 @@ button.status::after{content:"";position:absolute;inset:-13px}
   #searchBtn{right:60px}
   #langBtn{right:108px}
   #helpBtn{right:156px}
+  #modeBtn{right:204px}
   .topbar{padding-right:208px}
   .topbar small{display:none}
 }
@@ -684,6 +686,8 @@ dialog h2{margin-bottom:16px}
   .head>.btn{flex:1 1 100%}
 }
 /* Móviles estrechos */
+/* Móvil estrecho: los botones de arriba un poco más juntos para que quepa el de sol y luna */
+@media (max-width:420px){#searchBtn{right:56px}#langBtn{right:100px}#helpBtn{right:144px}#modeBtn{right:188px}}
 @media (max-width:380px){
   nav button{font-size:11px}
   .date{width:44px}
@@ -967,6 +971,7 @@ dialog.pro{width:min(620px,calc(100% - 32px))}
   <button class="bell" id="searchBtn" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
   <button class="bell" id="langBtn" translate="no" aria-label="Switch to English" title="Switch to English">EN</button>
   <button class="bell" id="helpBtn" aria-label="Ayuda de esta pantalla" title="Ayuda de esta pantalla">?</button>
+  <button class="bell" id="modeBtn" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro"></button>
   <div class="notif" id="notif" role="dialog" aria-label="Avisos" hidden></div>
 </div>
 
@@ -1280,9 +1285,15 @@ const THEMES={oscuro:["Oscuro","#0b1020","#111831","#2dd4bf"],claro:["Claro","#f
 let THEME="";try{THEME=localStorage.getItem("cuaderno-tema")||""}catch(e){}
 /* Sin elección guardada, la web sigue el modo claro u oscuro del dispositivo */
 function applyTheme(t){const r=document.documentElement;if(!THEMES[t])return;r.dataset.theme=t==="oscuro"||t==="gamer"?"dark":"light";if(t==="rosa"||t==="gamer")r.dataset.skin=t;else delete r.dataset.skin;
- document.querySelector('meta[name="theme-color"]')?.setAttribute("content",THEMES[t][1])}
+ document.querySelector('meta[name="theme-color"]')?.setAttribute("content",THEMES[t][1]);paintModeBtn()}
 applyTheme(THEME);
 const themeNow=()=>THEME||(matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro");
+/* Sol y luna: cambia entre claro y oscuro con un toque (Rosa y Gamer se eligen en Ajustes) */
+var SUN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>';
+var MOON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z"/></svg>';
+function isDarkNow(){const t=THEME||(matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro");return t==="oscuro"||t==="gamer"}
+function paintModeBtn(){const b=document.getElementById("modeBtn");if(!b||!SUN)return;const d=isDarkNow(),l=d?"Cambiar a modo claro":"Cambiar a modo oscuro";b.innerHTML=d?SUN:MOON;b.setAttribute("aria-label",l);b.title=l}
+function toggleMode(){const t=isDarkNow()?"claro":"oscuro";THEME=t;try{localStorage.setItem("cuaderno-tema",t)}catch(e){}applyTheme(t);S.theme=t;if(DEMO)REAL.theme=t;else save();paintModeBtn();toast(t==="oscuro"?"Modo oscuro.":"Modo claro.");render()}
 function setTheme(t){THEME=t;try{localStorage.setItem("cuaderno-tema",t)}catch(e){}applyTheme(t);S.theme=t;if(DEMO){REAL.theme=t;exitDemo(true);save();enterDemo();return go("ajustes")}save();render()}
 const GT={examen:"Examen final",parcial:"Parcial",trabajo:"Trabajo",practica:"Prácticas",otro:"Otro"};
 const HK={tratado:"Tratados y orden internacional",conflicto:"Guerras y conflictos",sentencia:"Juicios y sentencias",poder:"Poder y Estado de derecho",derechos:"Derechos",espana:"España"};
@@ -1436,7 +1447,7 @@ const EN=/*EN_DICT*/{"Estudios y agenda":"Studies and planner","Tu cuaderno":"Yo
 "Ver la contraseña":"Show password","Ocultar la contraseña":"Hide password","Abrir menú":"Open menu","Cerrar menú":"Close menu","Ir a la página principal":"Go to the home page","Página principal":"Home page","Secciones":"Sections","Ir al temporizador":"Go to the timer","Avisos":"Notifications","Buscar":"Search","Ayuda de esta pantalla":"Help for this screen",
 "Crea tu acceso":"Create your access","Tu cuaderno es privado: se guarda cifrado en este navegador y solo se abre con este usuario y esta contraseña.":"Your notebook is private: it's stored encrypted in this browser and only opens with this username and password.","Usuario":"Username","Contraseña":"Password","Repite la contraseña":"Repeat the password","Crear mi cuaderno":"Create my notebook","Apúntalos en un lugar seguro. Si los olvidas, nadie puede recuperarlos.":"Write them down somewhere safe. If you forget them, nobody can recover them.","Contraseña (mínimo 8 caracteres)":"Password (at least 8 characters)","Nueva contraseña (mínimo 8 caracteres)":"New password (at least 8 characters)",
 "Correo":"Email","Mantener la sesión abierta (solo en tu propio dispositivo)":"Keep me signed in (only on your own device)","Entrar":"Sign in","Acceso solo con invitación. Si te han invitado, crea tu cuenta con ese correo.":"Access by invitation only. If you've been invited, create your account with that email.","Crear cuenta":"Create account","Tengo una invitación":"I have an invitation","He olvidado mi contraseña":"I forgot my password","He olvidado mi usuario o mi contraseña":"I forgot my username or password",
-"Crea tu cuenta":"Create your account","Con tu correo y una contraseña tendrás el mismo cuaderno en el móvil y en el portátil.":"With your email and a password you'll have the same notebook on your phone and your laptop.","Ya tengo cuenta":"I already have an account","Recupera tu contraseña":"Recover your password","Te enviamos un enlace al correo para que elijas una nueva.":"We'll email you a link to choose a new one.","Enviar enlace":"Send link","Volver":"Back","Elige tu nueva contraseña":"Choose your new password","Modo enfoque":"Focus mode","Misiones de hoy":"Today's missions","Fichas al día":"Cards up to date","Crear tus primeras fichas":"Create your first cards","Una sesión de enfoque de 25 min":"One 25-min focus session","Constancia":"Consistency","Últimas 6 semanas":"Last 6 weeks","Insignias":"Badges","Primer tema dominado":"First topic mastered","50 fichas":"50 cards","Racha de 7 días":"7-day streak","10 h de estudio":"10 h of study","Conseguida":"Earned","Por conseguir":"Not yet earned","Menos":"Less","Días con estudio en las últimas 6 semanas":"Study days in the last 6 weeks","Te damos la bienvenida. Crea tu contraseña":"Welcome. Create your password","Con ella entrarás a partir de ahora, junto con tu correo.":"From now on you will sign in with it and your email.","Repítela":"Repeat it","Guardar y entrar":"Save and sign in","Abriendo Digesto":"Opening Digesto","Un momento…":"One moment…",
+"Crea tu cuenta":"Create your account","Con tu correo y una contraseña tendrás el mismo cuaderno en el móvil y en el portátil.":"With your email and a password you'll have the same notebook on your phone and your laptop.","Ya tengo cuenta":"I already have an account","Recupera tu contraseña":"Recover your password","Te enviamos un enlace al correo para que elijas una nueva.":"We'll email you a link to choose a new one.","Enviar enlace":"Send link","Volver":"Back","Elige tu nueva contraseña":"Choose your new password","Cambiar a modo claro":"Switch to light mode","Cambiar a modo oscuro":"Switch to dark mode","Modo oscuro.":"Dark mode.","Modo claro.":"Light mode.","Modo enfoque":"Focus mode","Misiones de hoy":"Today's missions","Fichas al día":"Cards up to date","Crear tus primeras fichas":"Create your first cards","Una sesión de enfoque de 25 min":"One 25-min focus session","Constancia":"Consistency","Últimas 6 semanas":"Last 6 weeks","Insignias":"Badges","Primer tema dominado":"First topic mastered","50 fichas":"50 cards","Racha de 7 días":"7-day streak","10 h de estudio":"10 h of study","Conseguida":"Earned","Por conseguir":"Not yet earned","Menos":"Less","Días con estudio en las últimas 6 semanas":"Study days in the last 6 weeks","Te damos la bienvenida. Crea tu contraseña":"Welcome. Create your password","Con ella entrarás a partir de ahora, junto con tu correo.":"From now on you will sign in with it and your email.","Repítela":"Repeat it","Guardar y entrar":"Save and sign in","Abriendo Digesto":"Opening Digesto","Un momento…":"One moment…",
 "No se pueden recuperar: sin ellos el cuaderno no se puede descifrar. Puedes borrarlo de este navegador y crear uno nuevo. Si guardaste un archivo de copia, lo recuperas después en Ajustes.":"They can't be recovered: without them the notebook can't be decrypted. You can delete it from this browser and create a new one. If you saved a backup file, you can restore it afterwards in Settings.","Borrar este cuaderno":"Delete this notebook","Pulsa otra vez para borrarlo todo":"Tap again to delete everything",
 "Escribe un usuario.":"Enter a username.","La contraseña necesita al menos 8 caracteres.":"The password needs at least 8 characters.","Las contraseñas no coinciden.":"The passwords don't match.","Usuario o contraseña incorrectos.":"Wrong username or password.","No se pudo completar. Inténtalo de nuevo.":"Couldn't complete. Please try again.","Este navegador no deja guardar datos. Lo que apuntes se perderá al cerrar.":"This browser doesn't allow saving data. Whatever you write will be lost when you close it.",
 "Correo o contraseña incorrectos.":"Wrong email or password.","Confirma antes tu correo con el enlace que te enviamos.":"First confirm your email with the link we sent you.","Ese correo ya tiene cuenta. Entra con él.":"That email already has an account. Sign in with it.","El registro está cerrado. Pide acceso a quien te dio esta web.":"Sign-ups are closed. Ask whoever gave you this site for access.","El registro está cerrado. Pide a quien te dio acceso a Digesto que te invite.":"Sign-ups are closed. Ask whoever gave you access to Digesto to invite you.","Demasiados intentos. Espera unos minutos.":"Too many attempts. Wait a few minutes.","Elige una contraseña distinta de la anterior.":"Choose a password different from the previous one.","No se pudo completar. Revisa tu conexión e inténtalo de nuevo.":"Couldn't complete. Check your connection and try again.",
@@ -3561,6 +3572,7 @@ let idle=null;
 function poke(){clearTimeout(idle);if(OPEN&&!(CLOUD&&keep()))idle=setTimeout(()=>P.run?poke():lock(),20*60e3)}
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,poke,{passive:true}));
 $("#lockBtn").onclick=lock;
+$("#modeBtn").onclick=toggleMode;paintModeBtn();matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",paintModeBtn);
 if(CLOUD)bootCloud();
 else if(!window.crypto?.subtle)gate.innerHTML=`<div class="gate-card"><div class="seal">§</div><h1>Abre Digesto por https</h1><p class="sub">Para cifrar tus datos, el navegador exige una dirección segura (https) o abrir el archivo directamente desde tu ordenador.</p></div>`;
 else{const lk=readLock();lk?gateLogin(lk):gateSetup()}
