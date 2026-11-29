@@ -501,6 +501,28 @@ async function loadAll(){DATA.loading=true;render();
  const run=async(k,fn)=>{try{DATA[k]=await call(fn);DATA[k+"Err"]=""}catch(e){DATA[k]=null;DATA[k+"Err"]=errText(e)}};
  await Promise.all([run("cuentas","digesto_admin_cuentas"),run("aj","digesto_admin_ajustes"),run("coms","digesto_admin_comunicados"),run("acc","digesto_admin_acciones"),agDirty?null:agLoad()]);
  DATA.loading=false;DATA.at=new Date();render()}
+/* Mensaje de acceso listo para enviar por WhatsApp, correo o copiar */
+const WEB_EST=new URL("./",location.href).href;
+const accesoTxt=e=>`¡Hola! Te he dado acceso a Digesto, una web para organizar tus estudios y tu agenda.
+
+1. Entra aquí: ${WEB_EST}
+2. Pulsa «Tengo una invitación».
+3. Escribe este correo: ${e}
+   y elige una contraseña de al menos 8 caracteres.
+4. Te llegará un correo de confirmación: abre su enlace (si no lo ves, mira en spam).
+5. Vuelve a la web y entra con tu correo y tu contraseña. Te hará unas preguntas rápidas para adaptarla a lo que estudias.
+
+Consejo: en el móvil puedes añadirla a la pantalla de inicio y se usa como una app.`;
+function shareInv(e){
+ F.innerHTML=`<h2 style="margin-bottom:6px">Enviar acceso</h2><p class="sub" style="margin:0 0 12px">Para <b>${esc(e)}</b>. Puedes retocar el texto antes de enviarlo.</p><div class="form">
+  <label class="full" for="sTxt">Mensaje<textarea id="sTxt" rows="12" style="width:100%;box-sizing:border-box;font:inherit;font-size:14px">${esc(accesoTxt(e))}</textarea></label>
+  <div class="actions" style="flex-wrap:wrap"><button type="button" class="btn ghost" id="sCan">Cerrar</button><button type="button" class="btn ghost" id="sCop">Copiar</button><button type="button" class="btn ghost" id="sMail">Correo</button><button type="button" class="btn" id="sWa">WhatsApp</button></div></div>`;
+ const t=()=>$("#sTxt").value;
+ $("#sCan").onclick=()=>dlg.close();
+ $("#sWa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(t()),"_blank","noopener");
+ $("#sMail").onclick=()=>{location.href="mailto:"+encodeURIComponent(e)+"?subject="+encodeURIComponent("Tu acceso a Digesto")+"&body="+encodeURIComponent(t())};
+ $("#sCop").onclick=async()=>{try{await navigator.clipboard.writeText(t());toast("Mensaje copiado.")}catch(_){$("#sTxt").select();toast("Selecciónalo y cópialo.")}};
+ openDlg()}
 async function act(fn,args,ok){try{await call(fn,args);toast(ok);await loadAll()}catch(e){toast("No se pudo completar: "+errText(e))}}
 
 /* ---------- NAVEGACIÓN ---------- */
@@ -551,6 +573,11 @@ function vResumen(){
   <div class="panel"><h2>Última actividad de las cuentas</h2>
    <div class="seg" role="img" aria-label="${buckets.map(b=>b[0]+": "+b[2]).join(", ")}">${buckets.map(([,c,n])=>n?`<i style="width:${n/Math.max(1,rows.length)*100}%;background:${c}"></i>`:"").join("")}</div>
    <div class="lg">${buckets.map(([l,c,n])=>`<span style="--c:${c}">${l}: <b>${n}</b></span>`).join("")}</div></div>
+  ${(()=>{const P=rows.map(perfilOf),M=Object.entries(MODO_A).map(([k,l],i)=>[l,["var(--accent)","var(--gold)","var(--ok)"][i],P.filter(x=>x&&x.modo===k).length]),sinP=P.filter(x=>!x).length,
+   car={};P.forEach(x=>{if(x&&x.modo!=="personal"){const k=x.carrera||"Sin indicar";car[k]=(car[k]||0)+1}});const top=Object.entries(car).sort((a,b)=>b[1]-a[1]).slice(0,6);
+   return `<div class="panel"><h2>Perfiles</h2><div class="seg" role="img" aria-label="${M.map(m=>m[0]+": "+m[2]).join(", ")}">${M.map(([,c,n])=>n?`<i style="width:${n/Math.max(1,rows.length)*100}%;background:${c}"></i>`:"").join("")}</div>
+   <div class="lg">${M.map(([l,c,n])=>`<span style="--c:${c}">${l}: <b>${n}</b></span>`).join("")}${sinP?`<span style="--c:var(--line)">Sin perfil: <b>${sinP}</b></span>`:""}</div>
+   ${top.length?`<div style="margin-top:12px">${top.map(([k,n])=>`<div class="row"><span class="t">${esc(k)}</span><span class="sub">${n} ${n===1?"cuenta":"cuentas"}</span></div>`).join("")}</div>`:""}</div>`})()}
   <div class="panel"><h2>Uso de la web de estudiantes</h2>
    <div class="kpis" style="margin:14px 0 0">${[["asignaturas",sum("asignaturas")],["temas",sum("temas")],["fichas",sum("fichas")],["fechas en agendas",sum("fechas")]].map(([l,n])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("")}</div></div>
  </div><div class="stack">
@@ -564,15 +591,24 @@ function vResumen(){
   <div class="panel"><h2>Actividad más reciente</h2>${top.map(r=>`<div class="row"><span class="t">${esc(r.email)}</span><span class="sub">${relT(new Date(lastAct(r)).toISOString())}</span></div>`).join("")||`<div class="empty">Ninguna todavía.</div>`}</div>
  </div></div>`}
 
+/* ---------- PERFILES: lo que cada cuenta eligió en la bienvenida de la web de estudiantes ----------
+   Las cuentas de antes de los perfiles (con asignaturas o fichas, sin perfil) son de Derecho y RRII. */
+const RAMAS_A={sociales:"Ciencias Sociales y Jurídicas",salud:"Ciencias de la Salud",ingenieria:"Ingeniería y Arquitectura",ciencias:"Ciencias",artes:"Artes y Humanidades"};
+const MODO_A={uni:"Universidad",fp:"FP",personal:"Uso personal"};
+const perfilOf=r=>r.modo?{modo:r.modo,carrera:r.carrera||"",rama:r.rama||""}:(r.asignaturas||r.fichas)?{modo:"uni",carrera:"Derecho y Relaciones Internacionales",rama:"sociales"}:null;
+const perfilTxt=r=>{const x=perfilOf(r);return !x?"Sin perfil todavía":x.modo==="personal"?"Uso personal"+(r.clientes?` · ${r.clientes} ${r.clientes===1?"cliente":"clientes"}`:""):(MODO_A[x.modo]||x.modo)+" · "+(x.carrera||"—")};
+const DEST_A=[["todos","Todas las cuentas"],["uni","Estudiantes de universidad"],["fp","Estudiantes de FP"],["personal","Uso personal o profesional"],...Object.entries(RAMAS_A).map(([k,v])=>["rama:"+k,"Universidad · "+v])];
+const destTxt=d=>(DEST_A.find(x=>x[0]===(d||"todos"))||DEST_A[0])[1];
+
 /* ---------- CUENTAS ---------- */
 let AQ="", AF="todas", AS="recientes";
 function vCuentas(){
  const rows=DATA.cuentas;
  if(!rows){main.innerHTML=head("Cuentas","Cuentas de estudiantes","")+(DATA.cuentasErr?errBox(DATA.cuentasErr):`<div class="panel empty">Cargando…</div>`);return}
  const off=rows.filter(r=>!r.activa).length,unc=rows.filter(r=>!r.confirmado).length;
- const chips=[["todas","Todas",rows.length],["activas","Activas",rows.length-off],["off","Desactivadas",off],["admin","Administración",rows.filter(r=>r.es_admin).length],["unc","Sin confirmar",unc],["inactivas","Sin actividad en 30 días",rows.filter(r=>Date.now()-lastAct(r)>=30*D).length]];
+ const chips=[["todas","Todas",rows.length],["activas","Activas",rows.length-off],["off","Desactivadas",off],["admin","Administración",rows.filter(r=>r.es_admin).length],["unc","Sin confirmar",unc],["inactivas","Sin actividad en 30 días",rows.filter(r=>Date.now()-lastAct(r)>=30*D).length],...Object.entries(MODO_A).map(([k,l])=>["m:"+k,l,rows.filter(r=>(perfilOf(r)||{}).modo===k).length])];
  main.innerHTML=head("Cuentas","Cuentas de estudiantes","Activa, desactiva o elimina cuentas y da permisos de administración. Nunca se muestra el contenido de los cuadernos.",`<button class="btn" id="aCsv">Exportar lista</button>`)+`
- <div class="toolbar"><input id="aq" type="search" placeholder="Buscar por correo…" aria-label="Buscar cuentas" autocomplete="off" value="${esc(AQ)}"><select id="as" aria-label="Ordenar cuentas">${[["recientes","Altas más recientes"],["acceso","Actividad más reciente"],["uso","Más espacio usado"],["correo","Correo (A-Z)"]].map(([k,v])=>`<option value="${k}" ${AS===k?"selected":""}>${v}</option>`).join("")}</select></div>
+ <div class="toolbar"><input id="aq" type="search" placeholder="Buscar por correo o carrera…" aria-label="Buscar cuentas" autocomplete="off" value="${esc(AQ)}"><select id="as" aria-label="Ordenar cuentas">${[["recientes","Altas más recientes"],["acceso","Actividad más reciente"],["uso","Más espacio usado"],["correo","Correo (A-Z)"]].map(([k,v])=>`<option value="${k}" ${AS===k?"selected":""}>${v}</option>`).join("")}</select></div>
  <div class="chips">${chips.map(([k,l,n])=>`<button class="chip" data-af="${k}" aria-pressed="${AF===k}">${l} (${n})</button>`).join("")}</div>
  <div id="alist"></div>`;
  paintAccounts();
@@ -581,11 +617,11 @@ function vCuentas(){
  main.querySelectorAll("[data-af]").forEach(b=>b.onclick=()=>{AF=b.dataset.af;render()});
  $("#aCsv").onclick=exportCsv}
 function accRows(){const f=fold(AQ.trim()),now=Date.now();
- const L=DATA.cuentas.filter(r=>(!f||fold(r.email).includes(f))&&(AF==="todas"||(AF==="activas"&&r.activa)||(AF==="off"&&!r.activa)||(AF==="admin"&&r.es_admin)||(AF==="unc"&&!r.confirmado)||(AF==="inactivas"&&now-lastAct(r)>=30*D)));
+ const L=DATA.cuentas.filter(r=>(!f||fold(r.email+" "+perfilTxt(r)).includes(f))&&(AF==="todas"||(AF.startsWith("m:")&&(perfilOf(r)||{}).modo===AF.slice(2))||(AF==="activas"&&r.activa)||(AF==="off"&&!r.activa)||(AF==="admin"&&r.es_admin)||(AF==="unc"&&!r.confirmado)||(AF==="inactivas"&&now-lastAct(r)>=30*D)));
  return L.sort((a,b)=>AS==="acceso"?lastAct(b)-lastAct(a):AS==="uso"?(b.bytes||0)-(a.bytes||0):AS==="correo"?String(a.email).localeCompare(String(b.email)):Date.parse(b.creado)-Date.parse(a.creado))}
 function accCard(r){const me=ME&&r.id===ME.id,id=esc(r.id),em=esc(r.email||"(sin correo)");
  return `<div class="acc ${r.activa?"":"off"}"><div class="acc-h"><span class="av" style="background:hsl(${avHue(r.email)} 50% 40%)" aria-hidden="true">${esc((r.email||"?")[0].toUpperCase())}</span>
-  <div style="min-width:0"><div class="em">${em}</div><div class="badges">${me?`<span class="bdg me">Tú</span>`:""}${r.es_admin?`<span class="bdg adm">Administración</span>`:""}<span class="bdg ${r.activa?"on":"off"}">${r.activa?"Activa":"Desactivada"}</span>${r.confirmado?"":`<span class="bdg unc">Correo sin confirmar</span>`}${Date.now()-lastAct(r)>=30*D?`<span class="bdg mut">Sin actividad</span>`:""}</div></div></div>
+  <div style="min-width:0"><div class="em">${em}</div><div class="sub" style="font-size:12.5px;overflow-wrap:anywhere">${esc(perfilTxt(r))}</div><div class="badges">${me?`<span class="bdg me">Tú</span>`:""}${r.es_admin?`<span class="bdg adm">Administración</span>`:""}<span class="bdg ${r.activa?"on":"off"}">${r.activa?"Activa":"Desactivada"}</span>${r.confirmado?"":`<span class="bdg unc">Correo sin confirmar</span>`}${Date.now()-lastAct(r)>=30*D?`<span class="bdg mut">Sin actividad</span>`:""}</div></div></div>
   <div class="ameta"><span>Alta: <b>${new Date(r.creado).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}</b></span><span>Último acceso: <b>${relT(r.ultimo_acceso)}</b></span><span>Último guardado: <b>${relT(r.guardado)}</b></span><span>Espacio: <b>${fmtB(r.bytes||0)}</b></span></div>
   <div class="ause"><span>${r.asignaturas} asignaturas</span><span>${r.temas} temas</span><span>${r.fichas} fichas</span><span>${r.fechas} fechas</span></div>
   <div class="aact">${me?`<span class="sub">Tu cuenta no se puede desactivar ni eliminar desde aquí.</span>`:`<button class="btn ghost small" data-aon="${id}" data-val="${r.activa?0:1}" data-em="${em}">${r.activa?"Desactivar":"Activar"}</button><button class="btn ghost small" data-aadm="${id}" data-val="${r.es_admin?0:1}" data-em="${em}">${r.es_admin?"Quitar administración":"Dar administración"}</button><button class="btn ghost small danger" data-adel="${id}" data-em="${em}">Eliminar</button>`}</div></div>`}
@@ -599,8 +635,8 @@ function paintAccounts(){const box=$("#alist");if(!box)return;const L=accRows();
   confirmBox(`${b.dataset.em} podrá entrar en este panel y activar, desactivar o eliminar cualquier cuenta.`,"Dar administración",()=>act("digesto_admin_hacer_admin",{objetivo:b.dataset.aadm,valor:true},"Ahora también tiene permisos de administración."))});
  box.querySelectorAll("[data-adel]").forEach(b=>b.onclick=()=>confirmBox(`Se eliminará la cuenta ${b.dataset.em} y su cuaderno entero, para siempre. No se puede deshacer. Si dudas, desactívala en su lugar.`,"Eliminar para siempre",()=>act("digesto_admin_eliminar",{objetivo:b.dataset.adel},"Cuenta eliminada.")))}
 function exportCsv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',d=t=>t?new Date(t).toLocaleString("es-ES"):"";
- const lines=[["Correo","Alta","Último acceso","Último guardado","Activa","Administración","Correo confirmado","Asignaturas","Temas","Fichas","Fechas","Bytes"].map(q).join(";"),
-  ...DATA.cuentas.map(r=>[r.email,d(r.creado),d(r.ultimo_acceso),d(r.guardado),r.activa?"sí":"no",r.es_admin?"sí":"no",r.confirmado?"sí":"no",r.asignaturas,r.temas,r.fichas,r.fechas,r.bytes].map(q).join(";"))];
+ const lines=[["Correo","Perfil","Alta","Último acceso","Último guardado","Activa","Administración","Correo confirmado","Asignaturas","Temas","Fichas","Fechas","Bytes"].map(q).join(";"),
+  ...DATA.cuentas.map(r=>[r.email,perfilTxt(r),d(r.creado),d(r.ultimo_acceso),d(r.guardado),r.activa?"sí":"no",r.es_admin?"sí":"no",r.confirmado?"sí":"no",r.asignaturas,r.temas,r.fichas,r.fechas,r.bytes].map(q).join(";"))];
  download("firztnet-cuentas-"+new Date().toISOString().slice(0,10)+".csv","﻿"+lines.join("\r\n"),"text/csv");toast("Lista descargada.")}
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
@@ -613,8 +649,8 @@ function mantText(c){if(!c.mant_inicio)return "";const a=new Date(c.mant_inicio)
  return a.toDateString()===b.toDateString()?`El ${day(a)}, de ${hr(a)} a ${hr(b)}.`:`Del ${day(a)} a las ${hr(a)} al ${day(b)} a las ${hr(b)}.`}
 function bannerHtml(c){return `<div class="banner ${esc(c.tipo)}"><div style="min-width:0"><div class="k">${CT[c.tipo]||"Aviso"}</div><div class="t">${esc(c.titulo)}</div>${c.mensaje?`<div class="m">${esc(c.mensaje)}</div>`:""}${c.tipo==="mantenimiento"&&c.mant_inicio?`<div class="w">${esc(mantText(c))}</div>`:""}</div></div>`}
 function vComunicados(){
- main.innerHTML=head("Comunicados","Comunicados a todas las cuentas","Lo que publiques aparece arriba en la web de estudiantes, para todas las cuentas, y también en la pantalla de acceso. Úsalo para avisar de un mantenimiento, una novedad o algo urgente.",`<button class="btn ghost" id="cTpl">Plantilla de mantenimiento</button><button class="btn" id="cNew">Nuevo comunicado</button>`)+
- (DATA.coms?(DATA.coms.length?`<div class="coms">${DATA.coms.map(c=>{const st=comState(c);return `<div class="com"><div class="com-h"><div style="min-width:0"><span class="bdg ${st==="Visible ahora"?"on":st==="Programado"?"unc":"mut"}">${st}</span> <span class="sub">${CT[c.tipo]||"Aviso"} · creado ${relT(c.creado)}</span></div>
+ main.innerHTML=head("Comunicados","Comunicados","Lo que publiques aparece arriba en la web de estudiantes. Puedes enviarlo a todas las cuentas o solo a un grupo: universidad, FP, uso personal o una rama. Los que van a todas también salen en la pantalla de acceso.",`<button class="btn ghost" id="cTpl">Plantilla de mantenimiento</button><button class="btn" id="cNew">Nuevo comunicado</button>`)+
+ (DATA.coms?(DATA.coms.length?`<div class="coms">${DATA.coms.map(c=>{const st=comState(c);return `<div class="com"><div class="com-h"><div style="min-width:0"><span class="bdg ${st==="Visible ahora"?"on":st==="Programado"?"unc":"mut"}">${st}</span> <span class="sub">${CT[c.tipo]||"Aviso"} · para: ${esc(destTxt(c.destino))} · creado ${relT(c.creado)}</span></div>
   <div class="hbtns"><button class="btn ghost small" data-ced="${c.id}">Editar</button><button class="btn ghost small" data-ctog="${c.id}">${c.activo?"Retirar":"Volver a publicar"}</button><button class="btn ghost small danger" data-cdel="${c.id}">Borrar</button></div></div>
   ${bannerHtml(c)}
   <div class="sub">${c.desde?"Se muestra desde "+fmtDT(c.desde):"Se muestra desde que se publicó"}${c.hasta?" hasta "+fmtDT(c.hasta):", sin fecha de fin"}.</div></div>`}).join("")}</div>`:`<div class="panel empty">Aún no has publicado ningún comunicado.</div>`):DATA.comsErr?errBox(DATA.comsErr):`<div class="panel empty">Cargando…</div>`);
@@ -624,12 +660,18 @@ function vComunicados(){
  main.querySelectorAll("[data-ced]").forEach(b=>b.onclick=()=>comForm(DATA.coms.find(c=>String(c.id)===b.dataset.ced)));
  main.querySelectorAll("[data-ctog]").forEach(b=>b.onclick=()=>{const c=DATA.coms.find(x=>String(x.id)===b.dataset.ctog);saveCom({...c,activo:!c.activo},c.activo?"Comunicado retirado.":"Comunicado publicado de nuevo.")});
  main.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{const c=DATA.coms.find(x=>String(x.id)===b.dataset.cdel);confirmBox(`Se borrará el comunicado «${c.titulo}». Si solo quieres que deje de verse, usa Retirar.`,"Borrar",()=>act("digesto_admin_borrar_comunicado",{p_id:c.id},"Comunicado borrado."))})}
-async function saveCom(c,ok){return act("digesto_admin_guardar_comunicado",{p_id:c.id??null,p_titulo:c.titulo,p_mensaje:c.mensaje||"",p_tipo:c.tipo,p_desde:c.desde||null,p_hasta:c.hasta||null,p_mant_inicio:c.mant_inicio||null,p_mant_fin:c.mant_fin||null,p_activo:c.activo!==false},ok)}
+async function saveCom(c,ok){const base={p_id:c.id??null,p_titulo:c.titulo,p_mensaje:c.mensaje||"",p_tipo:c.tipo,p_desde:c.desde||null,p_hasta:c.hasta||null,p_mant_inicio:c.mant_inicio||null,p_mant_fin:c.mant_fin||null,p_activo:c.activo!==false},dest=c.destino||"todos";
+ try{await call("digesto_admin_guardar_comunicado",{...base,p_destino:dest});toast(ok);await loadAll()}
+ catch(e){const m=((e&&e.message)||"").toLowerCase(),old=m.includes("could not find")||m.includes("schema cache")||m.includes("p_destino");
+  /* Sin supabase-perfiles.sql la función aún no acepta destino: los comunicados a todos siguen funcionando */
+  if(old&&dest==="todos")return act("digesto_admin_guardar_comunicado",base,ok);
+  toast("No se pudo completar: "+(old?"para enviar a un grupo, ejecuta antes supabase-perfiles.sql en Supabase.":errText(e)))}}
 function comForm(c){c=c||{tipo:"info",activo:true};
  F.onsubmit=e=>e.preventDefault();
  F.innerHTML=`<h2 style="margin-bottom:14px">${c.id?"Editar comunicado":"Nuevo comunicado"}</h2><div class="form">
   <label for="cTipo">Tipo<select id="cTipo">${Object.entries(CT).map(([k,v])=>`<option value="${k}" ${c.tipo===k?"selected":""}>${v}</option>`).join("")}</select></label>
   <label class="check" for="cAct" style="align-self:end;padding-bottom:10px"><input id="cAct" type="checkbox" ${c.activo!==false?"checked":""}>Publicado</label>
+  <label class="full" for="cDest">Para quién<select id="cDest">${DEST_A.map(([k,v])=>`<option value="${k}" ${(c.destino||"todos")===k?"selected":""}>${v}</option>`).join("")}</select></label>
   <label class="full" for="cTit">Título<input id="cTit" maxlength="120" value="${esc(c.titulo)}" placeholder="Mantenimiento programado, novedad, aviso…"></label>
   <label class="full" for="cMsg">Mensaje<textarea id="cMsg" maxlength="1000" placeholder="Qué pasa y qué tienen que hacer los estudiantes.">${esc(c.mensaje)}</textarea></label>
   <label for="cMi" class="mant">Mantenimiento: empieza<input id="cMi" type="datetime-local" value="${toInput(c.mant_inicio)}"></label>
@@ -639,7 +681,7 @@ function comForm(c){c=c||{tipo:"info",activo:true};
   <div class="full"><div class="eyebrow" style="margin-bottom:6px">Así lo verán los estudiantes</div><div id="cPrev"></div></div>
   <div class="err full" id="cErr" role="alert"></div>
   <div class="actions"><button type="button" class="btn ghost" id="cCan">Cancelar</button><button type="button" class="btn" id="cSave">${c.id?"Guardar cambios":"Publicar"}</button></div></div>`;
- const read=()=>({id:c.id,tipo:$("#cTipo").value,titulo:$("#cTit").value.trim(),mensaje:$("#cMsg").value.trim(),mant_inicio:$("#cTipo").value==="mantenimiento"?fromInput($("#cMi").value):null,mant_fin:$("#cTipo").value==="mantenimiento"?fromInput($("#cMf").value):null,desde:fromInput($("#cDe").value),hasta:fromInput($("#cHa").value),activo:$("#cAct").checked});
+ const read=()=>({id:c.id,tipo:$("#cTipo").value,titulo:$("#cTit").value.trim(),mensaje:$("#cMsg").value.trim(),mant_inicio:$("#cTipo").value==="mantenimiento"?fromInput($("#cMi").value):null,mant_fin:$("#cTipo").value==="mantenimiento"?fromInput($("#cMf").value):null,desde:fromInput($("#cDe").value),hasta:fromInput($("#cHa").value),activo:$("#cAct").checked,destino:$("#cDest").value});
  const paint=()=>{const v=read();F.querySelectorAll(".mant").forEach(l=>l.hidden=v.tipo!=="mantenimiento");$("#cPrev").innerHTML=bannerHtml({...v,titulo:v.titulo||"(sin título)"})};
  F.querySelectorAll("input,select,textarea").forEach(i=>i.oninput=i.onchange=paint);paint();
  $("#cCan").onclick=()=>dlg.close();
@@ -662,12 +704,13 @@ function vRegistro(){
   <p class="sub" style="margin:0">${aj.registro_abierto?"Cualquiera con el enlace de la web de estudiantes puede crear una cuenta. Ciérralo cuando ya estén dentro las personas que quieres.":"Solo pueden crear cuenta los correos de la lista de invitados. En la pantalla de acceso se muestra «Acceso solo con invitación»."}</p>
   <div><button class="btn ${aj.registro_abierto?"":"ghost"}" id="rReg">${aj.registro_abierto?"Cerrar el registro":"Abrir el registro"}</button></div></div>
  <div class="panel stack"><h2>Invitados (${aj.invitados.length})</h2>
-  <p class="sub" style="margin:0">La persona invitada entra en la web de estudiantes, pulsa «Tengo una invitación», usa este mismo correo y elige su contraseña.</p>
+  <p class="sub" style="margin:0">Al invitar a alguien se abre su mensaje de acceso, listo para enviarlo por WhatsApp o correo. No hace falta entrar en Supabase. Con «Enviar acceso» puedes volver a mandarlo.</p>
   <div style="display:flex;gap:8px"><input id="rInv" type="email" placeholder="correo@ejemplo.com" aria-label="Correo para invitar" autocomplete="off" style="flex:1;min-width:0"><button class="btn" id="rAdd">Invitar</button></div>
-  <div>${aj.invitados.map(e=>`<div class="row"><span style="min-width:0;overflow-wrap:anywhere">${esc(e)} ${rows.some(r=>(r.email||"").toLowerCase()===e)?`<span class="bdg on">Ya tiene cuenta</span>`:`<span class="bdg mut">Pendiente</span>`}</span><button class="iconbtn" data-unv="${esc(e)}">Quitar</button></div>`).join("")||`<div class="empty">Sin invitados.</div>`}</div></div></div>`;
+  <div>${aj.invitados.map(e=>`<div class="row"><span style="min-width:0;overflow-wrap:anywhere">${esc(e)} ${rows.some(r=>(r.email||"").toLowerCase()===e)?`<span class="bdg on">Ya tiene cuenta</span>`:`<span class="bdg mut">Pendiente</span>`}</span><span style="display:flex;gap:6px;flex-shrink:0">${rows.some(r=>(r.email||"").toLowerCase()===e)?"":`<button class="iconbtn" data-snd="${esc(e)}">Enviar acceso</button>`}<button class="iconbtn" data-unv="${esc(e)}">Quitar</button></span></div>`).join("")||`<div class="empty">Sin invitados.</div>`}</div></div></div>`;
  $("#rReg").onclick=()=>aj.registro_abierto?act("digesto_admin_registro",{valor:false},"Registro cerrado. Solo entran los invitados."):act("digesto_admin_registro",{valor:true},"Registro abierto.");
- const inv=$("#rInv"),add=()=>{const v=inv.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return toast("Escribe un correo válido.");act("digesto_admin_invitar",{correo:v,valor:true},"Invitado: "+v)};
+ const inv=$("#rInv"),add=()=>{const v=inv.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return toast("Escribe un correo válido.");act("digesto_admin_invitar",{correo:v,valor:true},"Invitado: "+v).then(()=>{if(DATA.aj&&DATA.aj.invitados.includes(v))shareInv(v)})};
  $("#rAdd").onclick=add;inv.onkeydown=e=>{if(e.key==="Enter")add()};
+ main.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>shareInv(b.dataset.snd));
  main.querySelectorAll("[data-unv]").forEach(b=>b.onclick=()=>act("digesto_admin_invitar",{correo:b.dataset.unv,valor:false},"Invitación retirada."))}
 
 /* ---------- HISTORIAL ---------- */
