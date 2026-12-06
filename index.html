@@ -720,6 +720,85 @@ dialog h2{margin-bottom:16px}
 .pro .kpi span{font-size:13px;color:var(--muted)}
 .pro .kpi.alert b{color:var(--crit)}
 .pro .kpi.good b{color:var(--ok)}
+/* Finanzas */
+.fin{--fin-i:var(--accent);--fin-g:color-mix(in srgb,var(--crit) 62%,var(--surface))}
+.fin .in{color:var(--ok)}.fin .out{color:var(--crit)}
+.fin .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.fin h2 small{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px;font-family:var(--f-body,inherit)}
+.fin h2{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.fin h2 .linkbtn{margin-left:auto;font-size:13px}
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:-8px 0 18px;align-items:center}
+.ftabs .fcfg{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.ftabs .fcfg .ni{width:16px;height:16px}
+.fper{display:flex;gap:6px;margin-bottom:12px}
+.fkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.fkpi{all:unset;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:2px;position:relative}
+button.fkpi{cursor:pointer}button.fkpi:hover{border-color:var(--accent)}button.fkpi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fkpi .kl{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.fkpi b{font-family:var(--f-display);font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fkpi small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fkpi.good b{color:var(--ok)}.fkpi.bad b{color:var(--crit)}.fkpi.warn b{color:var(--warn)}
+.fkpi:nth-child(9){grid-column:1/-1;flex-direction:row;align-items:baseline;gap:12px;background:var(--accent-soft);border-color:transparent}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.fcol{display:flex;flex-direction:column;gap:20px;min-width:0}
+.fleg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:4px}.fleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fnote{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.fcount{font-size:12px;background:var(--crit);color:#fff;border-radius:99px;padding:1px 8px;font-weight:700}
+.falerts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.falerts li{border-left:3px solid var(--muted);padding:6px 10px;background:var(--surface-2);border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.falerts li[data-mov]{cursor:pointer}
+.falerts li span{font-size:12.5px;color:var(--muted)}
+.falerts li.crit{border-color:var(--crit)}.falerts li.warn{border-color:var(--warn)}.falerts li.info{border-color:var(--accent)}
+.fhealth{display:flex;flex-direction:column;gap:10px}
+.fhealth>div{display:flex;align-items:center;gap:12px}
+.fhealth i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--muted)}
+.fhealth .ok i{background:var(--ok)}.fhealth .warn i{background:var(--warn)}.fhealth .crit i{background:var(--crit)}
+.fhealth span{flex:1;min-width:0;font-weight:600;font-size:14px;display:flex;flex-direction:column}.fhealth small{font-weight:400;font-size:12px;color:var(--muted)}
+.fhealth b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fcats{display:flex;flex-direction:column;gap:10px}
+.fcats>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.fcats b{font-variant-numeric:tabular-nums}.fcats small{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
+.trk{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.trk>i{display:block;height:100%;border-radius:99px;background:var(--accent)}.trk>i.warn{background:var(--warn)}.trk>i.crit{background:var(--crit)}
+.ftax{display:flex;flex-direction:column}
+.ftax>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ftax span{display:flex;flex-direction:column}.ftax small{font-size:11.5px;color:var(--muted)}
+.ftax b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ftax .tot{font-weight:600}.ftax .big{border:0;font-size:16px}.ftax .big b{color:var(--accent);font-family:var(--f-display);font-size:20px}
+.flist{display:flex;flex-direction:column}
+.frow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);min-width:0;width:100%}
+.frow:last-child{border-bottom:0}.frow:hover{background:var(--surface-2)}.frow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.frow .fd{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);text-transform:uppercase;line-height:1.1}
+.frow .fd b{font-size:18px;color:var(--ink);font-family:var(--f-display);font-weight:600}
+.frow .fc{flex:1;min-width:0;display:flex;flex-direction:column}
+.frow .fc b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .fc small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .fa{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;display:flex;flex-direction:column}
+.frow .fa small{font-weight:400;font-size:11px;color:var(--muted)}
+.ftag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.ftag.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.ftag.crit{background:color-mix(in srgb,var(--crit) 16%,transparent);color:var(--crit)}
+.fmh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:14px 6px 6px;border-bottom:1px solid var(--line)}
+.fmh:first-child{padding-top:0}.fmh b{font-variant-numeric:tabular-nums;margin-left:8px}
+.fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.fbar .chips{display:flex;gap:6px;flex-wrap:wrap}
+.fbar input{flex:1;min-width:180px;max-width:320px}.fbar select{width:auto}
+.fsum{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted);margin-bottom:12px}.fsum b{color:var(--ink);font-variant-numeric:tabular-nums}.fsum b.in{color:var(--ok)}.fsum b.out{color:var(--crit)}
+.fctas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.fcta{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:4px}
+.fcta:hover{border-color:var(--accent)}.fcta .ft{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fcta .fs{font-family:var(--f-display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.fcta small{font-size:12px;color:var(--muted)}
+.fcatr{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);width:100%}
+.fcatr:hover{background:var(--surface-2)}.fcatr:last-child{border-bottom:0}
+.fcatr>span:first-child{display:flex;flex-direction:column;min-width:0}.fcatr small{font-size:12px;color:var(--muted)}
+.fcatr .fv{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-variant-numeric:tabular-nums;font-weight:600;min-width:90px}.fcatr .fv .trk{width:90px}
+.fsetup h2{margin:6px 0 10px}.fsetup h2:not(:first-child){margin-top:22px}
+.fpopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fchk{display:flex !important;flex-direction:row !important;align-items:center;gap:8px;font-weight:500}.fchk input{width:auto;margin:0}
+.fcalc{margin:0;font-size:14px;background:var(--accent-soft);padding:8px 12px;border-radius:8px}.fcalc:empty{display:none}.fcalc small{color:var(--muted)}
+@media (max-width:1100px){.fkpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.fkpis{gap:8px}.fkpi{padding:12px}.fkpi b{font-size:21px}.fin .hbtns{width:100%}.fin .hbtns .btn{flex:1}.fpopts{grid-template-columns:1fr}
+ .ftabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.ftabs .chip{flex:none;white-space:nowrap}.ftabs .fcfg span{display:none}
+ .fbar .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.fbar .chip{flex:none;white-space:nowrap}.fbar select{flex:1}
+ .fbar input{max-width:none}.frow .btn{display:none}.fkpi:nth-child(9){flex-direction:column;gap:2px}}
 .pro .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .pro .acc-h{display:flex;gap:12px;align-items:center;min-width:0}
 .pro .av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-size:20px;font-weight:600}
@@ -1323,10 +1402,399 @@ function normCv(c){
  return {name:str(c.name),title:str(c.title),email:str(c.email),phone:str(c.phone),city:str(c.city),web:str(c.web),summary:str(c.summary),skills:str(c.skills),
   photo:/^data:image\/(jpeg|png|webp);base64,/.test(c.photo||"")?c.photo:"",accent:CV_COLORS.includes(c.accent)?c.accent:CV_COLORS[0],
   edu:items(c.edu),exp:items(c.exp),act:items(c.act),langs:arr(c.langs).map(l=>({id:sid(l.id),name:str(l.name),level:NIVELES.includes(l.level)?l.level:"B2"}))}}
+/* ---------- FINANZAS: cuentas, ingresos, gastos, presupuestos, recurrentes y previsión. Viaja dentro del cuaderno (S.fin) ----------
+   Cuatro perfiles: estudiante, cuenta ajena, autónomo y empresa. Cada uno ve solo lo que le sirve. */
+const FPERF={est:["Estudiante","Beca, trabajo, familia y los gastos del día a día"],asa:["Por cuenta ajena","Nómina, gastos de casa, ahorro y presupuestos"],aut:["Autónomo","Facturas con IVA e IRPF, gastos del negocio y trimestres"],emp:["Empresa","Ventas, proveedores, nóminas e impuestos"]};
+const FCATS={
+ est:[["Beca","i"],["Trabajo","i"],["Familia","i"],["Otros ingresos","i"],["Alojamiento","g"],["Comida","g"],["Transporte","g"],["Matrícula y libros","g"],["Ocio","g"],["Suscripciones","g"],["Otros gastos","g"]],
+ asa:[["Nómina","i"],["Extras","i"],["Otros ingresos","i"],["Vivienda","g"],["Suministros","g"],["Comida","g"],["Transporte","g"],["Salud","g"],["Ocio","g"],["Suscripciones","g"],["Otros gastos","g"]],
+ aut:[["Facturación","i"],["Otros ingresos","i"],["Cuota de autónomos","g"],["Material y equipo","g"],["Software y suscripciones","g"],["Gestoría","g"],["Desplazamientos","g"],["Teléfono e internet","g"],["Formación","g"],["Publicidad","g"],["Otros gastos","g"]],
+ emp:[["Ventas","i"],["Servicios","i"],["Otros ingresos","i"],["Nóminas","g"],["Seguridad Social","g"],["Alquiler","g"],["Proveedores","g"],["Suministros","g"],["Software","g"],["Marketing","g"],["Gestoría","g"],["Impuestos","g"],["Otros gastos","g"]]};
+const FCT={banco:"Cuenta bancaria",ahorro:"Ahorro",efectivo:"Efectivo",tarjeta:"Tarjeta"};
+const FT={i:"Ingreso",g:"Gasto",tr:"Transferencia"};
+const fnum=x=>{if(typeof x==="number")return isFinite(x)?Math.round(x*100)/100:0;let s=String(x??"").replace(/[^\d,.\-]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=parseFloat(s);return isFinite(n)?Math.round(n*100)/100:0};
+const r2=n=>Math.round(n*100)/100;
+const FDRX=/^\d{4}-\d\d-\d\d$/;
+const eur=(n,dec)=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",useGrouping:"always",minimumFractionDigits:dec??2,maximumFractionDigits:dec??2}).format(n||0);
+const eur0=n=>eur(n,Math.abs(n)>=1000?0:2);
+const fnumIn=n=>n?String(n).replace(".",","):"";
+const ymAdd=(m,n)=>{const d=new Date(+m.slice(0,4),+m.slice(5,7)-1+n,1,12);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const dim=m=>new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+const fToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fAddD=(s,n)=>{const d=new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)+n,12);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fMesL=m=>MES[+m.slice(5,7)-1]+" "+m.slice(2,4);
+const fMesLargo=m=>{const s=new Date(+m.slice(0,4),+m.slice(5,7)-1,15).toLocaleDateString("es-ES",{month:"long",year:"numeric"});return s.charAt(0).toUpperCase()+s.slice(1)};
+function finDl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function fToast(m,undo){toast(m);const t=document.querySelector(".toast");if(!undo||!t)return;const b=document.createElement("button");b.type="button";b.className="linkbtn";b.style.cssText="color:inherit;margin-left:12px";b.textContent="Deshacer";b.onclick=()=>{t.remove();undo()};t.append(b)}
+const fDia=s=>+s.slice(8,10)+" "+MES[+s.slice(5,7)-1];
+function normFin(d){if(!d||typeof d!=="object")return null;const arr=x=>Array.isArray(x)?x:[],str=x=>String(x??"");const c=d.cfg&&typeof d.cfg==="object"?d.cfg:{};
+ const perfil=FPERF[c.perfil]?c.perfil:"est";
+ return {cfg:{perfil,iva:Math.min(30,Math.max(0,c.iva===undefined?21:+c.iva||0)),irpf:Math.min(30,Math.max(0,c.irpf===undefined?15:+c.irpf||0)),setup:!!c.setup},
+  cuentas:arr(d.cuentas).map(a=>({id:sid(a.id),n:str(a.n).slice(0,60)||"Cuenta",tipo:FCT[a.tipo]?a.tipo:"banco",ini:fnum(a.ini)})),
+  cats:arr(d.cats).map(a=>({id:sid(a.id),n:str(a.n).slice(0,60)||"Categoría",k:a.k==="i"?"i":"g",pres:Math.max(0,fnum(a.pres))})),
+  movs:arr(d.movs).filter(m=>FDRX.test(m.f||"")).map(m=>({id:sid(m.id),f:m.f,t:FT[m.t]?m.t:"g",imp:Math.abs(fnum(m.imp)),base:Math.abs(fnum(m.base??m.imp)),iva:Math.min(30,Math.max(0,+m.iva||0)),irpf:Math.min(30,Math.max(0,+m.irpf||0)),
+   c:str(m.c),cta:str(m.cta),cta2:str(m.cta2),con:str(m.con).slice(0,140),est:m.est==="pend"?"pend":"ok",vto:FDRX.test(m.vto||"")?m.vto:"",rec:str(m.rec),ter:str(m.ter).slice(0,80)})),
+  recs:arr(d.recs).map(r=>({id:sid(r.id),t:r.t==="i"?"i":"g",imp:Math.abs(fnum(r.imp)),base:Math.abs(fnum(r.base??r.imp)),iva:Math.min(30,Math.max(0,+r.iva||0)),irpf:Math.min(30,Math.max(0,+r.irpf||0)),
+   c:str(r.c),cta:str(r.cta),con:str(r.con).slice(0,140)||"Recurrente",ter:str(r.ter).slice(0,80),dia:Math.min(28,Math.max(1,Math.round(+r.dia)||1)),desde:FDRX.test(r.desde||"")?r.desde:fToday(),hasta:FDRX.test(r.hasta||"")?r.hasta:"",ult:/^\d{4}-\d\d$/.test(r.ult||"")?r.ult:"",pend:!!r.pend}))}}
+/* Un movimiento a partir de sus datos: en autónomo y empresa se calcula el total con IVA e IRPF */
+function finMk(o){const biz=o.base!==undefined&&o.base!=="";const base=fnum(biz?o.base:o.imp),iva=biz&&o.t!=="tr"?+o.iva||0:0,irpf=biz&&o.t==="i"?+o.irpf||0:0;
+ const imp=biz?r2(base*(1+iva/100)-base*irpf/100):fnum(o.imp);
+ return {id:uid(),f:o.f||fToday(),t:o.t||"g",imp:Math.abs(imp),base:Math.abs(biz?base:imp),iva,irpf,c:o.c||"",cta:o.cta||"",cta2:o.cta2||"",con:o.con||"",est:o.est||"ok",vto:o.vto||"",rec:o.rec||"",ter:o.ter||""}}
+const finBiz=()=>!!(S.fin&&["aut","emp"].includes(S.fin.cfg.perfil));
+const finCat=id=>S.fin.cats.find(c=>c.id===id);
+const finCta=id=>S.fin.cuentas.find(c=>c.id===id);
+const finCatN=id=>(finCat(id)||{}).n||"Sin categoría";
+const finCtaN=id=>(finCta(id)||{}).n||"Sin cuenta";
+/* Los recurrentes crean su movimiento cuando llega el día (como mucho 36 meses hacia atrás) */
+function finRecGen(){const f=S.fin;if(!f)return 0;const t=fToday(),tm=t.slice(0,7);let n=0;
+ f.recs.forEach(r=>{let m=r.ult?ymAdd(r.ult,1):r.desde.slice(0,7),g=0;
+  while(m<=tm&&g++<36){const fd=m+"-"+String(Math.min(r.dia,dim(m))).padStart(2,"0");if(fd>t||(r.hasta&&fd>r.hasta))break;
+   if(fd>=r.desde){f.movs.push({...finMk({t:r.t,imp:r.imp,base:r.iva||r.irpf?r.base:undefined,iva:r.iva,irpf:r.irpf,c:r.c,cta:r.cta,con:r.con,ter:r.ter,f:fd,est:r.pend?"pend":"ok",vto:r.pend?fd:""}),rec:r.id});n++}
+   r.ult=m;m=ymAdd(m,1)}});
+ return n}
+/* Próximas fechas de los recurrentes que aún no se han creado, hasta una fecha */
+function finRecNext(hasta){const out=[];const t=fToday();
+ S.fin.recs.forEach(r=>{let m=r.ult?ymAdd(r.ult,1):r.desde.slice(0,7),g=0;
+  while(g++<14){const fd=m+"-"+String(Math.min(r.dia,dim(m))).padStart(2,"0");if(fd>hasta||(r.hasta&&fd>r.hasta))break;if(fd>t&&fd>=r.desde)out.push({r,f:fd});m=ymAdd(m,1)}});
+ return out.sort((a,b)=>a.f<b.f?-1:1)}
+function finSaldo(id){const a=finCta(id);let s=a?a.ini:0;
+ S.fin.movs.forEach(m=>{if(m.est!=="ok")return;if(m.t==="i"&&m.cta===id)s+=m.imp;else if(m.t==="g"&&m.cta===id)s-=m.imp;else if(m.t==="tr"){if(m.cta===id)s-=m.imp;if(m.cta2===id)s+=m.imp}});return r2(s)}
+const finDisp=()=>r2(S.fin.cuentas.reduce((a,c)=>a+finSaldo(c.id),0));
+function finRange(p){const t=fToday(),y=+t.slice(0,4),m=+t.slice(5,7),last=(yy,mm)=>yy+"-"+String(mm).padStart(2,"0")+"-"+String(new Date(yy,mm,0).getDate()).padStart(2,"0");
+ if(p==="ano")return [y+"-01-01",y+"-12-31"];
+ if(p==="tri"){const q=Math.floor((m-1)/3)*3+1;return [y+"-"+String(q).padStart(2,"0")+"-01",last(y,q+2)]}
+ return [t.slice(0,8)+"01",last(y,m)]}
+const finIn=(f,r)=>f>=r[0]&&f<=r[1];
+/* Suma de importes: tipo, rango, estado (ok, pend o todos) y campo (imp o base) */
+function finSum(t,r,est,campo,filtro){let s=0;S.fin.movs.forEach(m=>{if(m.t!==t||(r&&!finIn(m.f,r))||(est&&m.est!==est)||(filtro&&!filtro(m)))return;s+=campo==="base"?m.base:campo==="iva"?m.base*m.iva/100:campo==="irpf"?m.base*m.irpf/100:m.imp});return r2(s)}
+const finMonthR=m=>[m+"-01",m+"-"+String(dim(m)).padStart(2,"0")];
+/* Gasto por categoría en un mes */
+function finCatMes(m){const o={};S.fin.movs.forEach(x=>{if(x.t==="g"&&x.est==="ok"&&x.f.startsWith(m))o[x.c]=(o[x.c]||0)+x.imp});return o}
+/* La categoría de gasto que más sube este mes frente a la media de los tres anteriores */
+function finSube(){const tm=fToday().slice(0,7),cur=finCatMes(tm),prev=[1,2,3].map(i=>finCatMes(ymAdd(tm,-i)));let best=null;
+ Object.keys({...cur,...prev[0],...prev[1],...prev[2]}).forEach(c=>{const avg=(prev[0][c]||0)/3+(prev[1][c]||0)/3+(prev[2][c]||0)/3,now=cur[c]||0,d=now-avg;
+  if(d>5&&(!best||d>best.d))best={c,d,now,avg,pct:avg>0?Math.round(d/avg*100):null}});return best}
+/* Impuestos del trimestre (orientativo): IVA repercutido menos soportado; autónomo: pago fraccionado del 20 % menos retenciones */
+function finTax(){const r=finRange("tri"),f=S.fin;
+ const ivaR=finSum("i",r,null,"iva"),ivaS=finSum("g",r,null,"iva"),baseI=finSum("i",r,null,"base"),baseG=finSum("g",r,null,"base"),ret=finSum("i",r,null,"irpf");
+ const rend=r2(baseI-baseG),ivaN=r2(ivaR-ivaS);
+ const p130=f.cfg.perfil==="aut"?r2(Math.max(0,rend*.2-ret)):0;
+ const ya=finRange("ano"),benA=r2(finSum("i",[ya[0],fToday()],null,"base")-finSum("g",[ya[0],fToday()],null,"base")),is=f.cfg.perfil==="emp"?r2(Math.max(0,benA*.25)):0;
+ const t=fToday(),y=+t.slice(0,4),mo=+t.slice(5,7),plazo=mo<=3?`20 de abril`:mo<=6?`20 de julio`:mo<=9?`20 de octubre`:`30 de enero de ${y+1}`;
+ return {ivaR,ivaS,ivaN,baseI,baseG,rend,ret,p130,is,plazo,reserva:r2(Math.max(0,ivaN)+p130+is)}}
+/* Media mensual de ingresos y gastos variables (sin recurrentes) en los tres meses cerrados anteriores */
+function finAvg(){const tm=fToday().slice(0,7);let i=0,g=0,gAll=0;[1,2,3].forEach(k=>{const r=finMonthR(ymAdd(tm,-k));i+=finSum("i",r,"ok",null,m=>!m.rec);g+=finSum("g",r,"ok",null,m=>!m.rec);gAll+=finSum("g",r,"ok")});return {i:i/3,g:g/3,gAll:gAll/3}}
+/* Previsión: saldo de hoy + pendientes que vencen + recurrentes que faltan + lo variable al ritmo de los últimos meses */
+function finPrev(){const t=fToday(),tm=t.slice(0,7),disp=finDisp(),av=finAvg(),out=[];
+ const fin6=finMonthR(ymAdd(tm,5))[1],next=finRecNext(fin6);let s=disp;
+ for(let k=0;k<6;k++){const m=ymAdd(tm,k),r=finMonthR(m),desde=k===0?t:r[0];
+  S.fin.movs.forEach(x=>{if(x.est!=="pend"||x.t==="tr")return;const v=x.vto||x.f,venc=k===0?v<=r[1]:finIn(v,r);if(!venc)return;s+=x.t==="i"?x.imp:-x.imp});
+  next.forEach(o=>{if(finIn(o.f,r)&&o.f>=desde)s+=o.r.t==="i"?o.r.imp:-o.r.imp});
+  const frac=k===0?Math.max(0,(dim(m)-+t.slice(8,10))/dim(m)):1;s+=(av.i-av.g)*frac;out.push({m,v:r2(s)})}
+ return out}
+/* Pendientes vencidos dentro de la previsión: los de meses pasados cuentan en el primer mes (arriba con v<=fin de mes) */
+function finAlerts(){const f=S.fin,t=fToday(),tm=t.slice(0,7),A=[],cm=finCatMes(tm),in7=fAddD(t,7);
+ f.movs.forEach(m=>{if(m.est!=="pend"||m.t==="tr")return;const v=m.vto||m.f;
+  if(v<t)A.push(["crit",`${m.t==="i"?"Cobro":"Pago"} vencido: ${m.con||finCatN(m.c)}${m.ter?" · "+m.ter:""}`,`${eur(m.imp)} · venció el ${fDia(v)}`,m.id]);
+  else if(v<=in7)A.push(["warn",`${m.t==="i"?"Cobro":"Pago"} en los próximos días: ${m.con||finCatN(m.c)}`,`${eur(m.imp)} · vence el ${fDia(v)}`,m.id])});
+ finRecNext(in7).forEach(o=>A.push(["info",`${o.r.t==="i"?"Entra":"Sale"} pronto: ${o.r.con}`,`${eur(o.r.imp)} el ${fDia(o.f)} · recurrente`]));
+ f.cats.filter(c=>c.k==="g"&&c.pres>0).forEach(c=>{const g=cm[c.id]||0,p=g/c.pres;
+  if(p>=1)A.push(["crit",`Presupuesto superado: ${c.n}`,`${eur(g)} de ${eur(c.pres)} este mes`]);
+  else if(p>=.8)A.push(["warn",`Cerca del presupuesto: ${c.n}`,`${eur(g)} de ${eur(c.pres)} (${Math.round(p*100)} %)`])});
+ const sb=finSube();if(sb&&sb.avg>0&&sb.now>sb.avg*1.3&&sb.d>30)A.push(["warn",`${finCatN(sb.c)} sube este mes`,`${eur(sb.now)} frente a ${eur(sb.avg)} de media`]);
+ const pv=finPrev();const neg=pv.find(p=>p.v<0);if(neg)A.push(["crit",`La previsión baja de cero en ${fMesL(neg.m)}`,`Saldo previsto: ${eur(neg.v)}. Revisa gastos o cobros pendientes.`]);
+ if(finBiz()){const tx=finTax(),disp=finDisp();if(tx.reserva>0&&disp<tx.reserva)A.push(["crit","Lo apartado no cubre los impuestos del trimestre",`Reserva estimada ${eur(tx.reserva)}; disponible ${eur(disp)}`])}
+ const ord={crit:0,warn:1,info:2};return A.sort((a,b)=>ord[a[0]]-ord[b[0]])}
+
+/* ---------- Gráficos (SVG propio, sin librerías) ---------- */
+function finBars(){const tm=fToday().slice(0,7),ms=[5,4,3,2,1,0].map(k=>ymAdd(tm,-k)),inc=ms.map(m=>finSum("i",finMonthR(m),"ok")),exp=ms.map(m=>finSum("g",finMonthR(m),"ok"));
+ const mx=Math.max(...inc,...exp)*1.12;if(!mx)return `<p class="empty">Cuando apuntes ingresos y gastos verás aquí los últimos seis meses.</p>`;
+ const W=520,H=180,bw=24,gap=(W-50)/6;let s="";
+ [0,.5,1].forEach(f=>{const y=10+(H-34)*(1-f);s+=`<line x1="44" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="38" y="${y+4}" text-anchor="end" font-size="10" fill="var(--muted)">${mx*f>=1000?Math.round(mx*f/100)/10+"k":Math.round(mx*f)}</text>`});
+ inc.forEach((v,i)=>{const x=54+i*gap,hi=(H-34)*v/mx,he=(H-34)*exp[i]/mx;
+  s+=`<rect x="${x}" y="${H-24-hi}" width="${bw}" height="${Math.max(0,hi)}" rx="4" fill="var(--fin-i)"><title>Ingresos ${fMesL(ms[i])}: ${eur(v)}</title></rect><rect x="${x+bw+4}" y="${H-24-he}" width="${bw}" height="${Math.max(0,he)}" rx="4" fill="var(--fin-g)"><title>Gastos ${fMesL(ms[i])}: ${eur(exp[i])}</title></rect><text x="${x+bw+2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--muted)">${MES[+ms[i].slice(5,7)-1]}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ingresos y gastos de los últimos seis meses">${s}</svg><div class="fleg"><span><i style="background:var(--fin-i)"></i>Ingresos</span><span><i style="background:var(--fin-g)"></i>Gastos</span></div>`}
+function finLine(pv){const fc=pv.map(p=>p.v),W=420,H=180;let mn=Math.min(...fc),mx=Math.max(...fc);const neg=mn<0;if(mx-mn<Math.max(50,Math.abs(mx)*.15)){const c=(mx+mn)/2,h=Math.max(25,Math.abs(mx)*.075);mn=c-h;mx=c+h}const pad=(mx-mn)*.15;mn-=pad;mx+=pad;
+ const x=i=>40+i*((W-64)/5),y=v=>12+(H-44)*(1-(v-mn)/(mx-mn));
+ const pts=fc.map((v,i)=>[x(i),y(v)]),up=fc.map((v,i)=>[x(i),y(v+Math.abs(v)*.04*i)]),lo=fc.map((v,i)=>[x(i),y(v-Math.abs(v)*.06*i)]);
+ let s=`<path d="M${up.map(p=>p.join(",")).join(" L")} L${lo.reverse().map(p=>p.join(",")).join(" L")}Z" fill="var(--accent-soft)" opacity=".8"/>`;
+ if(neg)s+=`<line x1="34" x2="${W-10}" y1="${y(0)}" y2="${y(0)}" stroke="var(--crit)" stroke-dasharray="3 4"/>`;
+ s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>`;
+ pts.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--surface)" stroke="${fc[i]<0?"var(--crit)":"var(--accent)"}" stroke-width="2.5"><title>${fMesL(pv[i].m)}: ${eur(fc[i])}</title></circle><text x="${p[0]}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${MES[+pv[i].m.slice(5,7)-1]}</text>`);
+ const lab=(i,anc)=>`<text x="${pts[i][0]}" y="${pts[i][1]-12}" text-anchor="${anc}" font-size="11" font-weight="700" fill="var(--ink)">${eur(fc[i],0)}</text>`;
+ const mi=fc.indexOf(Math.min(...fc));s+=lab(0,"start");if(mi!==0&&mi!==5)s+=lab(mi,"middle");s+=lab(5,"end");
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Previsión de saldo para los próximos seis meses">${s}</svg>`}
+
+/* ---------- Pantalla ---------- */
+let FV={tab:"res",per:"mes",ft:"",fm:"",q:"",n:120};
+function finSetupGuess(){const p=S.profile||{};return p.mode==="personal"?(p.clientes!==false?"aut":"asa"):"est"}
+function vFin(){
+ if(S.fin&&S.fin.cfg.setup&&!DEMO){const n=finRecGen();if(n){save();toast(n===1?"Se ha apuntado 1 movimiento recurrente.":`Se han apuntado ${n} movimientos recurrentes.`)}}
+ if(!S.fin||!S.fin.cfg.setup)return finSetup();
+ const f=S.fin,biz=finBiz(),per=f.cfg.perfil;
+ const tabs=[["res","Resumen"],["mov","Movimientos"],["cta","Cuentas"],["cat",biz?"Categorías":"Categorías y presupuestos"],["rec","Recurrentes"]];
+ main.innerHTML=`<div class="fin"><div class="head"><div><div class="eyebrow">Finanzas · ${esc(FPERF[per][0])}</div><h1>${biz?"Tu negocio, en cifras":"Tu dinero, claro"}</h1><p>${biz?"Lo que facturas, lo que gastas, lo que te deben y lo que es de Hacienda.":"Lo que entra, lo que sale, lo que queda y lo que viene."}</p></div>
+  <div class="hbtns"><button class="btn ghost" id="fTr">Transferencia</button><button class="btn ghost" id="fG">＋ Gasto</button><button class="btn" id="fI">＋ ${biz?"Factura / ingreso":"Ingreso"}</button></div></div>
+  <div class="ftabs" role="tablist">${tabs.map(([k,l])=>`<button class="chip" role="tab" data-ftab="${k}" aria-pressed="${FV.tab===k}" aria-selected="${FV.tab===k}">${l}</button>`).join("")}<button class="chip fcfg" id="fCfg" aria-label="Ajustes de finanzas">${ico("ajustes")}<span>Ajustes</span></button></div>
+  <div id="fBody"></div></div>`;
+ $("#fI").onclick=()=>finMovForm(null,"i");$("#fG").onclick=()=>finMovForm(null,"g");$("#fTr").onclick=()=>finMovForm(null,"tr");
+ $("#fCfg").onclick=finCfgForm;
+ main.querySelectorAll("[data-ftab]").forEach(b=>b.onclick=()=>{FV.tab=b.dataset.ftab;render()});
+ const B=$("#fBody");
+ if(FV.tab==="mov")finTabMov(B);else if(FV.tab==="cta")finTabCta(B);else if(FV.tab==="cat")finTabCat(B);else if(FV.tab==="rec")finTabRec(B);else finTabRes(B);
+ B.querySelectorAll("[data-mov]").forEach(el=>{const o=()=>{const m=f.movs.find(x=>x.id===el.dataset.mov);if(m)finMovForm(m)};el.onclick=e=>{if(e.target.closest("[data-pay]"))return;o()};el.onkeydown=e=>{if(e.key==="Enter"&&e.target===el)o()}});
+ B.querySelectorAll("[data-pay]").forEach(b=>b.onclick=e=>{e.stopPropagation();const m=f.movs.find(x=>x.id===b.dataset.pay);if(!m)return;m.est="ok";m.f=fToday()>=m.f?fToday():m.f;save();render();fToast(m.t==="i"?"Marcado como cobrado.":"Marcado como pagado.",()=>{m.est="pend";save();render()})});
+ B.querySelectorAll("[data-fgo]").forEach(b=>b.onclick=()=>{const [t,ft]=b.dataset.fgo.split(":");FV.tab=t;if(ft!==undefined){FV.ft=ft;FV.fm=""}render();window.scrollTo(0,0)})}
+function finKpi(lbl,val,sub,cls,go){return `<${go?`button data-fgo="${go}"`:"div"} class="fkpi ${cls||""}"><span class="kl">${lbl}</span><b>${val}</b>${sub?`<small>${sub}</small>`:""}</${go?"button":"div"}>`}
+function finTabRes(B){const f=S.fin,biz=finBiz(),per=f.cfg.perfil,r=finRange(FV.per),t=fToday(),tm=t.slice(0,7);
+ const ing=finSum("i",r,"ok"),gas=finSum("g",r,"ok"),disp=finDisp(),deben=finSum("i",null,"pend"),debo=finSum("g",null,"pend");
+ const recMes=finRecNext(finMonthR(tm)[1]),recG=r2(recMes.filter(o=>o.r.t==="g").reduce((a,o)=>a+o.r.imp,0));
+ const ben=biz?r2(finSum("i",r,null,"base")-finSum("g",r,null,"base")):r2(ing-gas);
+ const sb=finSube(),pv=finPrev(),tx=biz?finTax():null,perL={mes:"este mes",tri:"este trimestre",ano:"este año"}[FV.per];
+ const nDeben=f.movs.filter(m=>m.t==="i"&&m.est==="pend").length,nDebo=f.movs.filter(m=>m.t==="g"&&m.est==="pend").length;
+ const K=[finKpi(biz?"Facturado y cobrado":"Ingresado",eur0(ing),perL,"",`mov:i`),finKpi("Gastado",eur0(gas),perL,"",`mov:g`),
+  finKpi("Disponible",eur0(disp),`en ${f.cuentas.length} ${f.cuentas.length===1?"cuenta":"cuentas"}`,disp<0?"bad":"","cta"),
+  finKpi("Me deben",eur0(deben),nDeben?`${nDeben} ${nDeben===1?"cobro pendiente":"cobros pendientes"}`:"nada pendiente",deben?"warn":"","mov:pi"),
+  finKpi("Debo pagar",eur0(r2(debo+recG)),`${nDebo?nDebo+" pendientes":"sin pendientes"}${recG?" + "+eur(recG,0)+" fijos este mes":""}`,"","mov:pg"),
+  finKpi("Gasto que más sube",sb?esc(finCatN(sb.c)):"—",sb?(sb.pct!==null?`+${sb.pct} % frente a la media`:`${eur(sb.now)} nuevo este mes`):"nada se dispara este mes",sb&&(sb.pct===null||sb.pct>=30)?"warn":"","cat"),
+  finKpi(biz?"Beneficio":"Ahorro",eur0(ben),biz?`${perL}, sin IVA`:(ing?`${Math.round(ben/ing*100)} % de lo ingresado`:perL),ben<0?"bad":"good"),
+  finKpi("Previsión a fin de mes",eur0(pv[0].v),`en 6 meses: ${eur(pv[5].v,0)}`,pv[0].v<0?"bad":"")];
+ if(biz)K.push(finKpi("Lo que es tuyo",eur0(r2(disp-tx.reserva)),`disponible menos ${eur(tx.reserva,0)} de impuestos`,disp-tx.reserva<0?"bad":"good"));
+ const A=finAlerts();
+ /* Salud: ahorro sobre ingresos, colchón en meses y presupuestos */
+ const av=finAvg(),colchon=av.gAll>0?disp/av.gAll:null,cm=finCatMes(tm),pres=f.cats.filter(c=>c.k==="g"&&c.pres>0),over=pres.filter(c=>(cm[c.id]||0)>c.pres).length;
+ const rate=ing>0?(ing-gas)/ing:(gas>0?-1:null);
+ const sem=(v,good,mid)=>v===null?"mut":v>=good?"ok":v>=mid?"warn":"crit";
+ const H=[[biz?"Margen":"Tasa de ahorro",rate===null?"—":Math.round(rate*100)+" %",sem(rate,biz?.2:.1,0),biz?"Ideal: más del 20 %":"Ideal: más del 10 %"],
+  ["Colchón",colchon===null?"—":colchon>=24?"+24 meses":colchon.toFixed(1).replace(".",",")+" meses",sem(colchon,biz?3:6,biz?1:3),biz?"Meses de gastos cubiertos (ideal 3+)":"Meses de gastos cubiertos (ideal 6+)"],
+  ["Presupuestos",pres.length?`${pres.length-over} de ${pres.length} bien`:"Sin presupuestos",pres.length?(over?"crit":"ok"):"mut",pres.length?"Este mes":"Ponlos en Categorías"]];
+ /* Gasto por categoría del periodo */
+ const cg={};f.movs.forEach(m=>{if(m.t==="g"&&m.est==="ok"&&finIn(m.f,r))cg[m.c]=(cg[m.c]||0)+m.imp});const cl=Object.entries(cg).sort((a,b)=>b[1]-a[1]).slice(0,7),cmx=cl.length?cl[0][1]:1;
+ const last=f.movs.slice().sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0).slice(0,8);
+ B.innerHTML=`<div class="fper">${[["mes","Mes"],["tri","Trimestre"],["ano","Año"]].map(([k,l])=>`<button class="chip" data-per="${k}" aria-pressed="${FV.per===k}">${l}</button>`).join("")}</div>
+ <div class="fkpis">${K.join("")}</div>
+ <div class="fgrid"><div class="fcol">
+  <section class="panel"><h2>Ingresos y gastos <small>últimos 6 meses</small></h2>${finBars()}</section>
+  <section class="panel"><h2>Previsión de saldo <small>próximos 6 meses</small></h2>${finLine(pv)}<p class="fnote">Saldo de hoy + cobros y pagos pendientes + recurrentes + lo variable al ritmo de los tres últimos meses. Es una estimación.</p></section>
+  ${biz?finTaxHtml(tx):""}
+  <section class="panel"><h2>Últimos movimientos <button class="linkbtn" data-fgo="mov:">Ver todos</button></h2>${last.length?`<div class="flist">${last.map(finRow).join("")}</div>`:`<p class="empty">Aún no hay movimientos. Empieza con «＋ ${biz?"Factura / ingreso":"Ingreso"}» o «＋ Gasto».</p>`}</section>
+ </div><div class="fcol">
+  <section class="panel"><h2>Avisos ${A.length?`<span class="fcount">${A.length}</span>`:""}</h2>${A.length?`<ul class="falerts">${A.slice(0,8).map(a=>`<li class="${a[0]}" ${a[3]?`data-mov="${a[3]}" tabindex="0"`:""}><b>${esc(a[1])}</b><span>${esc(a[2])}</span></li>`).join("")}</ul>`:`<p class="empty">Todo en orden: nada vencido ni presupuestos al límite.</p>`}</section>
+  <section class="panel"><h2>Salud financiera</h2><div class="fhealth">${H.map(([l,v,c,s])=>`<div class="${c}"><i></i><span>${l}<small>${s}</small></span><b>${v}</b></div>`).join("")}</div></section>
+  <section class="panel"><h2>¿En qué se va? <small>${perL}</small></h2>${cl.length?`<div class="fcats">${cl.map(([c,v])=>{const k=finCat(c),p=k&&k.pres&&FV.per==="mes"?v/k.pres:null;return `<div><span>${esc(finCatN(c))}</span><b>${eur(v)}</b><i class="trk"><i style="width:${Math.round(v/cmx*100)}%" class="${p===null?"":p>=1?"crit":p>=.8?"warn":""}"></i></i>${p!==null?`<small>${Math.round(p*100)} % de ${eur(k.pres,0)}</small>`:""}</div>`}).join("")}</div>`:`<p class="empty">Sin gastos en este periodo.</p>`}</section>
+ </div></div>`;
+ B.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{FV.per=b.dataset.per;render()})}
+function finTaxHtml(tx){const aut=S.fin.cfg.perfil==="aut";
+ return `<section class="panel"><h2>Impuestos del trimestre <small>orientativo · plazo hasta el ${tx.plazo}</small></h2><div class="ftax">
+  <div><span>IVA repercutido <small>en tus facturas</small></span><b>${eur(tx.ivaR)}</b></div>
+  <div><span>IVA soportado <small>en tus gastos</small></span><b>− ${eur(tx.ivaS)}</b></div>
+  <div class="tot"><span>IVA a ${tx.ivaN>=0?"ingresar":"compensar"} <small>modelo 303</small></span><b>${eur(Math.abs(tx.ivaN))}</b></div>
+  ${aut?`<div><span>Rendimiento <small>ingresos − gastos, sin IVA</small></span><b>${eur(tx.rend)}</b></div><div><span>Retenciones que te han hecho</span><b>${eur(tx.ret)}</b></div><div class="tot"><span>Pago fraccionado <small>modelo 130: 20 % − retenciones</small></span><b>${eur(tx.p130)}</b></div>`
+   :`<div class="tot"><span>Impuesto de sociedades <small>25 % del beneficio del año</small></span><b>${eur(tx.is)}</b></div>`}
+  <div class="tot big"><span>Conviene apartar</span><b>${eur(tx.reserva)}</b></div></div><p class="fnote">Cálculo aproximado con lo que has apuntado. Confírmalo con tu gestoría antes de presentar nada.</p></section>`}
+function finRow(m){const i=m.t==="i",tr=m.t==="tr",t=fToday(),v=m.vto||m.f,late=m.est==="pend"&&v<t;
+ const meta=tr?`${esc(finCtaN(m.cta))} → ${esc(finCtaN(m.cta2))}`:`${esc(finCatN(m.c))} · ${esc(finCtaN(m.cta))}${m.ter?" · "+esc(m.ter):""}`;
+ return `<div class="frow" data-mov="${m.id}" tabindex="0" role="button"><span class="fd"><b>${+m.f.slice(8,10)}</b>${MES[+m.f.slice(5,7)-1]}</span>
+  <span class="fc"><b>${esc(m.con||(tr?"Transferencia":finCatN(m.c)))}</b><small>${meta}${m.rec?` · <span class="ftag">fijo</span>`:""}${m.est==="pend"?` · <span class="ftag ${late?"crit":"warn"}">${late?"vencido":"pendiente"} ${fDia(v)}</span>`:""}</small></span>
+  ${m.est==="pend"?`<button class="btn ghost small" data-pay="${m.id}">${i?"Cobrado":"Pagado"}</button>`:""}
+  <span class="fa ${tr?"":i?"in":"out"}">${tr?"":i?"+":"−"}${eur(m.imp)}${finBiz()&&!tr&&m.iva?`<small>base ${eur(m.base)}</small>`:""}</span></div>`}
+function finTabMov(B){const f=S.fin;
+ const months=[...new Set(f.movs.map(m=>m.f.slice(0,7)))].sort().reverse();
+ const q=fold(FV.q||"");
+ const L=f.movs.filter(m=>(!FV.fm||m.f.startsWith(FV.fm))&&(!FV.ft||(FV.ft==="i"&&m.t==="i")||(FV.ft==="g"&&m.t==="g")||(FV.ft==="tr"&&m.t==="tr")||(FV.ft==="p"&&m.est==="pend")||(FV.ft==="pi"&&m.est==="pend"&&m.t==="i")||(FV.ft==="pg"&&m.est==="pend"&&m.t==="g"))
+  &&(!q||fold([m.con,m.ter,finCatN(m.c),finCtaN(m.cta)].join(" ")).includes(q))).sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0);
+ const ti=r2(L.filter(m=>m.t==="i").reduce((a,m)=>a+m.imp,0)),tg=r2(L.filter(m=>m.t==="g").reduce((a,m)=>a+m.imp,0));
+ let html="",cur="";L.slice(0,FV.n).forEach(m=>{const mm=m.f.slice(0,7);if(mm!==cur){cur=mm;const ii=L.filter(x=>x.t==="i"&&x.f.startsWith(mm)).reduce((a,x)=>a+x.imp,0),gg=L.filter(x=>x.t==="g"&&x.f.startsWith(mm)).reduce((a,x)=>a+x.imp,0);html+=`<div class="fmh"><span>${fMesLargo(mm)}</span><span><b class="in">+${eur(ii)}</b> <b class="out">−${eur(gg)}</b></span></div>`}html+=finRow(m)});
+ B.innerHTML=`<div class="fbar"><div class="chips">${[["","Todos"],["i","Ingresos"],["g","Gastos"],["tr","Transferencias"],["p","Pendientes"],["pi","Me deben"],["pg","Debo pagar"]].map(([k,l])=>`<button class="chip" data-ft="${k}" aria-pressed="${FV.ft===k}">${l}</button>`).join("")}</div>
+  <select id="fMes" aria-label="Mes"><option value="">Todos los meses</option>${months.map(m=>`<option value="${m}" ${FV.fm===m?"selected":""}>${fMesLargo(m)}</option>`).join("")}</select>
+  <input id="fQ" type="search" placeholder="Buscar concepto, cliente, categoría…" value="${esc(FV.q)}" aria-label="Buscar movimientos"><button class="btn ghost small" id="fCsv">Exportar CSV</button></div>
+  <div class="fsum"><span>${L.length} ${L.length===1?"movimiento":"movimientos"}</span><span>Entradas <b class="in">${eur(ti)}</b></span><span>Salidas <b class="out">${eur(tg)}</b></span><span>Neto <b>${eur(r2(ti-tg))}</b></span></div>
+  <section class="panel flist big">${L.length?html:`<p class="empty">${f.movs.length?"Nada coincide con el filtro.":"Aún no hay movimientos."}</p>`}${L.length>FV.n?`<div style="text-align:center;padding-top:12px"><button class="btn ghost small" id="fMore">Ver ${Math.min(120,L.length-FV.n)} más</button></div>`:""}</section>`;
+ B.querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{FV.ft=b.dataset.ft;FV.n=120;render()});
+ $("#fMes").onchange=e=>{FV.fm=e.target.value;FV.n=120;render()};
+ const qi=$("#fQ");let qt;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{FV.q=qi.value;FV.n=120;render();const n=$("#fQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+ if($("#fMore"))$("#fMore").onclick=()=>{FV.n+=120;render()};
+ $("#fCsv").onclick=()=>finCsv(L)}
+function finCsv(L){const n=v=>String(v).replace(".",","),q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+ const rows=[["Fecha","Tipo","Concepto","Categoría","Cuenta","Cuenta destino","Cliente / proveedor","Base","IVA %","IRPF %","Importe","Estado","Vence"].map(q).join(";")]
+  .concat(L.map(m=>[m.f,FT[m.t],m.con,m.t==="tr"?"":finCatN(m.c),finCtaN(m.cta),m.t==="tr"?finCtaN(m.cta2):"",m.ter,n(m.base),m.iva,m.irpf,n((m.t==="g"?-1:1)*m.imp),m.est==="ok"?"Hecho":"Pendiente",m.vto].map(q).join(";")));
+ finDl(`finanzas-${fToday()}.csv`,"﻿"+rows.join("\r\n"),"text/csv;charset=utf-8");toast("Descargado. Se abre con Excel o Google Sheets.")}
+function finTabCta(B){const f=S.fin,tot=finDisp();
+ B.innerHTML=`<div class="fsum"><span>Total disponible <b>${eur(tot)}</b></span><span style="margin-left:auto"><button class="btn small" id="fNewCta">＋ Cuenta</button></span></div>
+ <div class="fctas">${f.cuentas.map(a=>{const s=finSaldo(a.id),n=f.movs.filter(m=>m.cta===a.id||m.cta2===a.id).length;return `<button class="panel fcta" data-cta="${a.id}"><span class="ft">${esc(FCT[a.tipo])}</span><b>${esc(a.n)}</b><span class="fs ${s<0?"out":""}">${eur(s)}</span><small>Saldo inicial ${eur(a.ini)} · ${n} ${n===1?"movimiento":"movimientos"}</small></button>`}).join("")}</div>
+ <p class="fnote">El saldo es el inicial más todo lo cobrado y pagado. Si no cuadra con el banco, corrige el saldo inicial.</p>`;
+ $("#fNewCta").onclick=()=>finCtaForm(null);B.querySelectorAll("[data-cta]").forEach(b=>b.onclick=()=>finCtaForm(f.cuentas.find(a=>a.id===b.dataset.cta)))}
+function finTabCat(B){const f=S.fin,biz=finBiz(),tm=fToday().slice(0,7),cm=finCatMes(tm),ci={};f.movs.forEach(m=>{if(m.t==="i"&&m.est==="ok"&&m.f.startsWith(tm))ci[m.c]=(ci[m.c]||0)+m.imp});
+ const avgs={};[1,2,3].forEach(k=>{const o=finCatMes(ymAdd(tm,-k));for(const c in o)avgs[c]=(avgs[c]||0)+o[c]/3});
+ const list=k=>f.cats.filter(c=>c.k===k).map(c=>{const v=k==="g"?cm[c.id]||0:ci[c.id]||0,p=c.pres?v/c.pres:null,a=avgs[c.id]||0;
+  return `<button class="fcatr" data-cat="${c.id}"><span><b>${esc(c.n)}</b><small>${k==="g"?(a?`media ${eur(a,0)}/mes`:"sin historial")+(c.pres?` · presupuesto ${eur(c.pres,0)}`:""):""}</small></span><span class="fv">${eur(v)}${p!==null?`<i class="trk"><i style="width:${Math.min(100,Math.round(p*100))}%" class="${p>=1?"crit":p>=.8?"warn":""}"></i></i>`:""}</span></button>`}).join("")||`<p class="empty">Ninguna.</p>`;
+ B.innerHTML=`<div class="fsum"><span>Este mes</span><span style="margin-left:auto"><button class="btn small" id="fNewCat">＋ Categoría</button></span></div>
+ <div class="grid2"><section class="panel"><h2>Gastos ${biz?"":"<small>toca una para ponerle presupuesto</small>"}</h2><div class="flist">${list("g")}</div></section><section class="panel"><h2>Ingresos</h2><div class="flist">${list("i")}</div></section></div>`;
+ $("#fNewCat").onclick=()=>finCatForm(null);B.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>finCatForm(finCat(b.dataset.cat)))}
+function finTabRec(B){const f=S.fin,mi=r2(f.recs.filter(r=>r.t==="i"&&(!r.hasta||r.hasta>=fToday())).reduce((a,r)=>a+r.imp,0)),mg=r2(f.recs.filter(r=>r.t==="g"&&(!r.hasta||r.hasta>=fToday())).reduce((a,r)=>a+r.imp,0));
+ const nx=finRecNext(fAddD(fToday(),62));
+ B.innerHTML=`<div class="fsum"><span>Al mes: entra <b class="in">${eur(mi)}</b></span><span>sale <b class="out">${eur(mg)}</b></span><span>neto <b>${eur(r2(mi-mg))}</b></span><span style="margin-left:auto"><button class="btn small" id="fNewRec">＋ Recurrente</button></span></div>
+ <section class="panel flist big">${f.recs.length?f.recs.slice().sort((a,b)=>a.dia-b.dia).map(r=>{const n=nx.find(o=>o.r===r),off=r.hasta&&r.hasta<fToday();
+  return `<button class="frow" data-rec="${r.id}"><span class="fd"><b>${r.dia}</b>cada mes</span><span class="fc"><b>${esc(r.con)}</b><small>${esc(finCatN(r.c))} · ${esc(finCtaN(r.cta))}${r.pend?" · queda pendiente hasta confirmarlo":" · domiciliado"}${off?` · <span class="ftag">terminado</span>`:n?` · próximo ${fDia(n.f)}`:""}</small></span><span class="fa ${r.t==="i"?"in":"out"}">${r.t==="i"?"+":"−"}${eur(r.imp)}</span></button>`}).join(""):`<p class="empty">Nómina, alquiler, cuota de autónomos, suscripciones… Apúntalos una vez y se crean solos cada mes.</p>`}</section>`;
+ $("#fNewRec").onclick=()=>finRecForm(null);B.querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>finRecForm(f.recs.find(r=>r.id===b.dataset.rec)))}
+
+/* ---------- Primera vez: elegir perfil y cuentas ---------- */
+let FSET=null;
+function finSetup(){if(!FSET)FSET={perfil:finSetupGuess(),cta:"Cuenta principal",ini:"",efe:false,efi:""};
+ main.innerHTML=`<div class="fin"><div class="head"><div><div class="eyebrow">Finanzas</div><h1>Pon en orden tu dinero</h1><p>Tres preguntas y tendrás tu panel: cuánto entra, cuánto sale, lo que te deben, lo que debes pagar y cómo vas a acabar el mes.</p></div></div>
+ <section class="panel fsetup" style="max-width:720px"><h2>1 · ¿Cómo lo vas a usar?</h2><div class="wopts fpopts">${Object.entries(FPERF).map(([k,[t,d]])=>`<button type="button" class="wopt" data-fp="${k}" aria-pressed="${FSET.perfil===k}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
+  <h2>2 · Tu cuenta principal</h2><div class="form"><label for="fsN">Nombre<input id="fsN" value="${esc(FSET.cta)}" placeholder="Ej.: Cuenta del banco"></label><label for="fsI">Saldo de hoy, en euros<input id="fsI" inputmode="decimal" value="${esc(FSET.ini)}" placeholder="0,00"></label>
+  <label class="full fchk" for="fsE"><input id="fsE" type="checkbox" ${FSET.efe?"checked":""}> También llevo efectivo</label><label for="fsEI" ${FSET.efe?"":"hidden"} id="fsEL">Efectivo que tienes<input id="fsEI" inputmode="decimal" value="${esc(FSET.efi)}" placeholder="0,00"></label></div>
+  <div id="fsBiz" ${["aut","emp"].includes(FSET.perfil)?"":"hidden"}><h2>3 · Impuestos habituales</h2><div class="form"><label for="fsIva">IVA de tus facturas, %<input id="fsIva" inputmode="decimal" value="21"></label><label for="fsIrpf" ${FSET.perfil==="aut"?"":"hidden"} id="fsIrpfL">Retención de IRPF, %<input id="fsIrpf" inputmode="decimal" value="15"></label></div><p class="fnote">Se usan para calcular solo el total de cada factura y lo que conviene apartar cada trimestre. Puedes cambiarlos en cada movimiento.</p></div>
+  <div class="actions" style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn" id="fsGo">Crear mi panel</button></div></section></div>`;
+ const keep=()=>{FSET.cta=$("#fsN").value;FSET.ini=$("#fsI").value;FSET.efe=$("#fsE").checked;FSET.efi=$("#fsEI").value};
+ main.querySelectorAll("[data-fp]").forEach(b=>b.onclick=()=>{keep();FSET.perfil=b.dataset.fp;finSetup()});
+ $("#fsE").onchange=()=>{$("#fsEL").hidden=!$("#fsE").checked};
+ $("#fsGo").onclick=()=>{keep();const p=FSET.perfil,ctas=[{id:uid(),n:FSET.cta.trim()||"Cuenta principal",tipo:"banco",ini:fnum(FSET.ini)}];
+  if(FSET.efe)ctas.push({id:uid(),n:"Efectivo",tipo:"efectivo",ini:fnum(FSET.efi)});
+  const biz=["aut","emp"].includes(p);
+  S.fin=normFin({cfg:{perfil:p,iva:biz?fnum($("#fsIva").value):21,irpf:p==="aut"?fnum($("#fsIrpf").value):0,setup:true},cuentas:ctas,cats:FCATS[p].map(([n,k])=>({id:uid(),n,k,pres:0})),movs:[],recs:[]});
+  FSET=null;FV.tab="res";save();render();toast("Panel creado. Apunta tu primer movimiento.")}}
+function finCfgForm(){const c=S.fin.cfg;
+ openForm("Ajustes de finanzas",`<label class="full" for="fcP">Perfil<select id="fcP" name="perfil">${Object.entries(FPERF).map(([k,[t]])=>`<option value="${k}" ${c.perfil===k?"selected":""}>${t}</option>`).join("")}</select></label>
+  <label for="fcI">IVA habitual, %<input id="fcI" name="iva" inputmode="decimal" value="${fnumIn(c.iva)||"0"}"></label><label for="fcR">Retención de IRPF, %<input id="fcR" name="irpf" inputmode="decimal" value="${fnumIn(c.irpf)||"0"}"></label>
+  <p class="full fnote" style="margin:0">Cambiar el perfil adapta el panel. Tus cuentas, categorías y movimientos se quedan como están.</p>
+  <label class="full fchk" for="fcCats"><input id="fcCats" name="cats" type="checkbox"> Añadir las categorías típicas del perfil que me falten</label>`,
+  d=>{c.perfil=FPERF[d.perfil]?d.perfil:c.perfil;c.iva=Math.min(30,Math.max(0,fnum(d.iva)));c.irpf=Math.min(30,Math.max(0,fnum(d.irpf)));
+   if(d.cats)FCATS[c.perfil].forEach(([n,k])=>{if(!S.fin.cats.some(x=>x.k===k&&fold(x.n)===fold(n)))S.fin.cats.push({id:uid(),n,k,pres:0})})})}
+
+/* ---------- Formularios ---------- */
+const finOpts=(l,sel)=>l.map(([v,t])=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(t)}</option>`).join("");
+function finMovForm(m,t0){const f=S.fin,biz=finBiz(),c=f.cfg,isNew=!m,t=m?m.t:t0||"g";
+ const catsOf=k=>f.cats.filter(x=>x.k===k).map(x=>[x.id,x.n]),ctas=f.cuentas.map(a=>[a.id,a.n]);
+ const usaBase=biz&&(!m||m.iva||m.irpf||m.base!==m.imp);
+ openForm(isNew?{i:biz?"Nueva factura o ingreso":"Nuevo ingreso",g:"Nuevo gasto",tr:"Nueva transferencia"}[t]:"Editar "+FT[t].toLowerCase(),
+ `<label for="fmT">Tipo<select id="fmT" name="t">${finOpts([["i","Ingreso"],["g","Gasto"],["tr","Transferencia entre cuentas"]],t)}</select></label>
+  <label for="fmF">Fecha<input id="fmF" name="f" type="date" required value="${m?m.f:fToday()}"></label>
+  <label class="full" for="fmC">Concepto<input id="fmC" name="con" maxlength="140" value="${esc(m?.con)}" placeholder="${biz?"Ej.: Factura 2026-014 · Diseño web":"Ej.: Compra del súper"}"></label>
+  ${biz?`<label class="full fchk" data-sh="i g" for="fmUB"><input id="fmUB" name="ub" type="checkbox" ${usaBase?"checked":""}> Con IVA${c.perfil==="aut"?" e IRPF":""} (calcula el total)</label>
+  <label data-sh="i g" data-ub="1" for="fmB">Base imponible, €<input id="fmB" name="base" inputmode="decimal" value="${m&&usaBase?fnumIn(m.base):""}" placeholder="0,00"></label>
+  <label data-sh="i g" data-ub="1" for="fmIv">IVA, %<input id="fmIv" name="iva" inputmode="decimal" value="${m?fnumIn(m.iva)||"0":fnumIn(c.iva)||"0"}"></label>
+  <label data-sh="i" data-ub="1" for="fmIr" ${c.perfil==="aut"||m?.irpf?"":"data-off=1"}>Retención IRPF, %<input id="fmIr" name="irpf" inputmode="decimal" value="${m?fnumIn(m.irpf)||"0":fnumIn(c.irpf)||"0"}"></label>
+  <p class="full fcalc" data-sh="i g" data-ub="1" id="fmTot"></p>`:""}
+  <label data-ub="0" for="fmI">Importe, €<input id="fmI" name="imp" inputmode="decimal" value="${m?fnumIn(m.imp):""}" placeholder="0,00"></label>
+  <label data-sh="i g" for="fmCat">Categoría<select id="fmCat" name="c"></select></label>
+  <label for="fmA"><span id="fmAL">Cuenta</span><select id="fmA" name="cta">${finOpts(ctas,m?m.cta:(f.cuentas[0]||{}).id)}</select></label>
+  <label data-sh="tr" for="fmA2">A la cuenta<select id="fmA2" name="cta2">${finOpts(ctas,m?m.cta2:(f.cuentas[1]||f.cuentas[0]||{}).id)}</select></label>
+  <label data-sh="i g" for="fmTer"><span id="fmTerL">${t==="i"?(biz?"Cliente":"De quién"):(biz?"Proveedor":"A quién")}</span><input id="fmTer" name="ter" maxlength="80" value="${esc(m?.ter)}" placeholder="Opcional"></label>
+  <label class="full fchk" data-sh="i g" for="fmP"><input id="fmP" name="pend" type="checkbox" ${m?.est==="pend"?"checked":""}> <span id="fmPL">Aún no ${t==="i"?"lo he cobrado":"lo he pagado"}</span></label>
+  <label data-sh="i g" data-pd="1" for="fmV">Vence el<input id="fmV" name="vto" type="date" value="${m?.vto||""}"></label>
+  ${m&&m.rec?`<p class="full fnote" style="margin:0">Creado por un recurrente. Cambiarlo aquí no cambia los próximos.</p>`:""}`,
+ d=>{const tt=FT[d.t]?d.t:"g",ub=biz&&tt!=="tr"&&!!d.ub;
+  if(!f.cuentas.length){toast("Crea antes una cuenta.");return false}
+  if(tt==="tr"&&d.cta===d.cta2){toast("Elige dos cuentas distintas.");return false}
+  const nm=finMk({t:tt,f:FDRX.test(d.f)?d.f:fToday(),imp:d.imp,base:ub?d.base:undefined,iva:ub?fnum(d.iva):0,irpf:ub&&tt==="i"?fnum(d.irpf):0,c:tt==="tr"?"":d.c,cta:d.cta,cta2:tt==="tr"?d.cta2:"",con:d.con,ter:tt==="tr"?"":d.ter,est:tt!=="tr"&&d.pend?"pend":"ok",vto:tt!=="tr"&&d.pend&&FDRX.test(d.vto)?d.vto:""});
+  if(!(nm.imp>0)){toast("Pon un importe mayor que cero.");return false}
+  if(m){Object.assign(m,{...nm,id:m.id,rec:m.rec})}else f.movs.push(nm);
+  toast(m?"Guardado.":nm.est==="pend"?(tt==="i"?"Apuntado en «Me deben».":"Apuntado en «Debo pagar»."):"Apuntado.")},
+ m?()=>{const i=f.movs.indexOf(m);if(i>=0)f.movs.splice(i,1)}:null);
+ const T=$("#fmT"),cat=$("#fmCat"),ub=$("#fmUB"),pd_=$("#fmP");let lastT=t;
+ const fillCat=k=>{const l=catsOf(k);cat.innerHTML=finOpts([["","Sin categoría"],...l],m&&m.t===k?m.c:(l[0]||[""])[0])};
+ const calc=()=>{const o=$("#fmTot");if(!o)return;const b=fnum($("#fmB").value),iv=fnum($("#fmIv").value),ir=T.value==="i"?fnum($("#fmIr").value):0,tot=r2(b*(1+iv/100)-b*ir/100);
+  o.innerHTML=b?`Total ${T.value==="i"?"a cobrar":"a pagar"}: <b>${eur(tot)}</b> <small>(${eur(b)} + ${eur(r2(b*iv/100))} de IVA${ir?` − ${eur(r2(b*ir/100))} de IRPF`:""})</small>`:""};
+ const upd=()=>{const k=T.value,u=!!(ub&&ub.checked&&k!=="tr");
+  if(k!==lastT||!cat.options.length){if(k!=="tr")fillCat(k);lastT=k}
+  F.querySelectorAll("[data-sh]").forEach(el=>{el.hidden=!el.dataset.sh.split(" ").includes(k)});
+  F.querySelectorAll("[data-ub]").forEach(el=>{if(el.dataset.sh&&!el.dataset.sh.split(" ").includes(k))return;el.hidden=(el.dataset.ub==="1")!==u||!!el.dataset.off});
+  F.querySelectorAll("[data-pd]").forEach(el=>{if(!el.hidden)el.hidden=!pd_.checked});
+  $("#fmAL").textContent=k==="tr"?"Desde la cuenta":"Cuenta";
+  $("#fmTerL").textContent=k==="i"?(biz?"Cliente":"De quién"):(biz?"Proveedor":"A quién");
+  $("#fmPL").textContent=k==="i"?"Aún no lo he cobrado":"Aún no lo he pagado";
+  const ii=$("#fmI");ii.required=!u;calc()};
+ fillCat(t);T.onchange=upd;if(ub)ub.onchange=upd;pd_.onchange=upd;
+ F.querySelectorAll("#fmB,#fmIv,#fmIr").forEach(i=>i.oninput=calc);upd();
+ if(isNew)setTimeout(()=>{const x=F.querySelector(ub&&ub.checked&&t!=="tr"?"#fmB":"#fmI");if(x)x.focus()},30)}
+function finCtaForm(a){const f=S.fin;
+ openForm(a?"Editar cuenta":"Nueva cuenta",`<label class="full" for="faN">Nombre<input id="faN" name="n" required maxlength="60" value="${esc(a?.n)}" placeholder="Ej.: Cuenta del banco, Hucha, Tarjeta"></label>
+  <label for="faT">Tipo<select id="faT" name="tipo">${finOpts(Object.entries(FCT),a?a.tipo:"banco")}</select></label><label for="faI">Saldo inicial, €<input id="faI" name="ini" inputmode="decimal" value="${a?fnumIn(a.ini):""}" placeholder="0,00"></label>
+  ${a?`<p class="full fnote" style="margin:0">Saldo actual: <b>${eur(finSaldo(a.id))}</b>. Para que cuadre con el banco, ajusta el saldo inicial.</p>`:""}`,
+ d=>{const o={n:d.n||"Cuenta",tipo:FCT[d.tipo]?d.tipo:"banco",ini:fnum(d.ini)};if(a)Object.assign(a,o);else f.cuentas.push({id:uid(),...o})},
+ a?()=>{if(f.movs.some(m=>m.cta===a.id||m.cta2===a.id)||f.recs.some(r=>r.cta===a.id)){toast("Esta cuenta tiene movimientos: no se puede eliminar.");return}f.cuentas.splice(f.cuentas.indexOf(a),1)}:null)}
+function finCatForm(c){const f=S.fin;
+ openForm(c?"Editar categoría":"Nueva categoría",`<label class="full" for="fkN">Nombre<input id="fkN" name="n" required maxlength="60" value="${esc(c?.n)}"></label>
+  <label for="fkK">Es de<select id="fkK" name="k">${finOpts([["g","Gastos"],["i","Ingresos"]],c?c.k:"g")}</select></label><label for="fkP">Presupuesto al mes, €<input id="fkP" name="pres" inputmode="decimal" value="${c&&c.pres?fnumIn(c.pres):""}" placeholder="Sin límite"></label>
+  <p class="full fnote" style="margin:0">El presupuesto solo cuenta en gastos. Avisa al llegar al 80 % y al pasarlo.</p>`,
+ d=>{const o={n:d.n||"Categoría",k:d.k==="i"?"i":"g",pres:d.k==="i"?0:Math.max(0,fnum(d.pres))};if(c)Object.assign(c,o);else f.cats.push({id:uid(),...o})},
+ c?()=>{f.cats.splice(f.cats.indexOf(c),1);f.movs.forEach(m=>{if(m.c===c.id)m.c=""});f.recs.forEach(r=>{if(r.c===c.id)r.c=""})}:null)}
+function finRecForm(r){const f=S.fin,biz=finBiz(),cfg=f.cfg,ctas=f.cuentas.map(a=>[a.id,a.n]),t=r?r.t:"g";
+ const usaBase=biz&&(!r||r.iva||r.irpf);
+ openForm(r?"Editar recurrente":"Nuevo recurrente",`<label for="frT">Tipo<select id="frT" name="t">${finOpts([["g","Gasto"],["i","Ingreso"]],t)}</select></label>
+  <label for="frD">Día del mes<input id="frD" name="dia" type="number" min="1" max="28" required value="${r?r.dia:Math.min(28,+fToday().slice(8,10))}"></label>
+  <label class="full" for="frC">Concepto<input id="frC" name="con" required maxlength="140" value="${esc(r?.con)}" placeholder="Ej.: Alquiler, Nómina, Cuota de autónomos"></label>
+  ${biz?`<label class="full fchk" for="frUB"><input id="frUB" name="ub" type="checkbox" ${usaBase?"checked":""}> Con IVA (calcula el total)</label>
+  <label data-ub="1" for="frB">Base, €<input id="frB" name="base" inputmode="decimal" value="${r&&usaBase?fnumIn(r.base):""}" placeholder="0,00"></label><label data-ub="1" for="frIv">IVA, %<input id="frIv" name="iva" inputmode="decimal" value="${r?fnumIn(r.iva)||"0":fnumIn(cfg.iva)||"0"}"></label>`:""}
+  <label data-ub="0" for="frI">Importe, €<input id="frI" name="imp" inputmode="decimal" value="${r?fnumIn(r.imp):""}" placeholder="0,00"></label>
+  <label for="frCat">Categoría<select id="frCat" name="c"></select></label>
+  <label for="frA">Cuenta<select id="frA" name="cta">${finOpts(ctas,r?r.cta:(f.cuentas[0]||{}).id)}</select></label>
+  <label for="frDe">Desde<input id="frDe" name="desde" type="date" value="${r?r.desde:fToday()}"></label><label for="frH">Hasta <small>(opcional)</small><input id="frH" name="hasta" type="date" value="${r?.hasta||""}"></label>
+  <label class="full fchk" for="frP"><input id="frP" name="pend" type="checkbox" ${r?.pend?"checked":""}> Dejarlo pendiente cada mes hasta que confirme que se ha ${t==="i"?"cobrado":"pagado"}</label>
+  <p class="full fnote" style="margin:0">Cada mes, al llegar el día, se apunta solo. Si no lo marcas como pendiente, se da por ${t==="i"?"cobrado":"pagado"} (domiciliado).</p>`,
+ d=>{const tt=d.t==="i"?"i":"g",ub=biz&&!!d.ub,mk=finMk({t:tt,imp:d.imp,base:ub?d.base:undefined,iva:ub?fnum(d.iva):0,irpf:0});
+  if(!(mk.imp>0)){toast("Pon un importe mayor que cero.");return false}
+  const o={t:tt,imp:mk.imp,base:mk.base,iva:mk.iva,irpf:0,c:d.c,cta:d.cta,con:d.con||"Recurrente",dia:Math.min(28,Math.max(1,Math.round(+d.dia)||1)),desde:FDRX.test(d.desde)?d.desde:fToday(),hasta:FDRX.test(d.hasta)?d.hasta:"",pend:!!d.pend};
+  if(r){const reset=o.desde!==r.desde||o.dia!==r.dia;Object.assign(r,o);if(reset){const last=f.movs.filter(m=>m.rec===r.id).map(m=>m.f).sort().pop();r.ult=last?last.slice(0,7):""}}
+  else f.recs.push({id:uid(),...o,ter:"",ult:""});
+  const n=finRecGen();toast(n?`Guardado. ${n===1?"Se ha apuntado 1 movimiento":`Se han apuntado ${n} movimientos`} hasta hoy.`:"Guardado. Se apuntará solo cada mes.")},
+ r?()=>{f.recs.splice(f.recs.indexOf(r),1);toast("Eliminado. Los movimientos ya creados se quedan.")}:null);
+ const T=$("#frT"),cat=$("#frCat"),ub=$("#frUB");
+ const fill=()=>{const l=f.cats.filter(x=>x.k===T.value).map(x=>[x.id,x.n]);cat.innerHTML=finOpts([["","Sin categoría"],...l],r&&r.t===T.value?r.c:(l[0]||[""])[0])};
+ const upd=()=>{const u=!!(ub&&ub.checked);F.querySelectorAll("[data-ub]").forEach(el=>el.hidden=(el.dataset.ub==="1")!==u);$("#frI").required=!u};
+ fill();T.onchange=fill;if(ub)ub.onchange=upd;upd()}
+
+/* ---------- Ejemplo: seis meses de datos creíbles para cada perfil ---------- */
+function finSample(per){let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,between=(a,b)=>r2(a+(b-a)*rnd());
+ const t=fToday(),tm=t.slice(0,7),start=ymAdd(tm,-5)+"-01";
+ const F0={cfg:{perfil:per,iva:21,irpf:per==="aut"?15:0,setup:true},cuentas:[],cats:FCATS[per].map(([n,k])=>({id:uid(),n,k,pres:0})),movs:[],recs:[]};
+ const C=n=>(F0.cats.find(c=>c.n===n)||{}).id||"",A=[];const acc=(n,tipo,ini)=>{const a={id:uid(),n,tipo,ini};F0.cuentas.push(a);return a.id};
+ const biz=per==="aut"||per==="emp";
+ const rec=(t,con,c,imp,dia,cta,o)=>F0.recs.push({id:uid(),t,con,c:C(c),imp:biz&&o&&o.iva?r2(imp*(1+o.iva/100)):imp,base:imp,iva:o&&o.iva||0,irpf:0,cta,dia,desde:start,hasta:"",ult:"",pend:!!(o&&o.pend),ter:""});
+ const days=(m,n)=>{const last=m===tm?+t.slice(8,10):dim(m);return [...Array(n)].map(()=>m+"-"+String(1+Math.floor(rnd()*last)).padStart(2,"0"))};
+ const mv=o=>F0.movs.push(finMk(o));
+ const months=[5,4,3,2,1,0].map(k=>ymAdd(tm,-k));
+ if(per==="est"){const b=acc("Cuenta","banco",640),e=acc("Efectivo","efectivo",45);
+  rec("i","Clases particulares","Trabajo",360,1,b);rec("i","Ayuda de casa","Familia",250,1,b);rec("g","Habitación del piso","Alojamiento",320,3,b);rec("g","Abono de transporte","Transporte",20,2,b);rec("g","Gimnasio","Suscripciones",19.9,10,b);rec("g","Spotify Estudiantes","Suscripciones",5.99,14,b);
+  months.forEach((m,k)=>{days(m,7).forEach(d=>mv({t:"g",f:d,imp:between(6,38),c:C("Comida"),cta:rnd()<.7?b:e,con:["Súper","Mercadona","Comedor","Fruta y pan","Lidl"][Math.floor(rnd()*5)]}));
+   days(m,k===5?5:2).forEach(d=>mv({t:"g",f:d,imp:between(8,k===5?42:28),c:C("Ocio"),cta:b,con:["Cine","Cena con amigos","Concierto","Cañas"][Math.floor(rnd()*4)]}))});
+  mv({t:"i",f:months[1]+"-20",imp:1350,c:C("Beca"),cta:b,con:"Beca general del Ministerio",ter:"Ministerio"});mv({t:"g",f:months[0]+"-12",imp:212,c:C("Matrícula y libros"),cta:b,con:"Segundo plazo de matrícula"});
+  mv({t:"i",f:fAddD(t,-6),imp:32,c:C("Otros ingresos"),cta:b,con:"Luz del piso (su parte)",ter:"Marta",est:"pend",vto:fAddD(t,-1)});mv({t:"i",f:fAddD(t,-6),imp:32,c:C("Otros ingresos"),cta:b,con:"Luz del piso (su parte)",ter:"Javi",est:"pend",vto:fAddD(t,4)});
+  F0.cats.find(c=>c.n==="Comida").pres=180;F0.cats.find(c=>c.n==="Ocio").pres=60}
+ if(per==="asa"){const b=acc("Cuenta nómina","banco",2350),s=acc("Ahorro","ahorro",6200);
+  rec("i","Nómina","Nómina",1870,28,b);rec("g","Alquiler","Vivienda",750,1,b);rec("g","Internet y móvil","Suministros",42,5,b);rec("g","Netflix","Suscripciones",12.99,12,b);rec("g","Seguro de salud","Salud",58,3,b);
+  months.forEach((m,k)=>{days(m,9).forEach(d=>mv({t:"g",f:d,imp:between(18,k===5?95:70),c:C("Comida"),cta:b,con:["Compra semanal","Mercado","Supermercado"][Math.floor(rnd()*3)]}));
+   days(m,3).forEach(d=>mv({t:"g",f:d,imp:between(40,62),c:C("Transporte"),cta:b,con:"Gasolina"}));days(m,1).forEach(d=>mv({t:"g",f:d,imp:between(48,85),c:C("Suministros"),cta:b,con:"Luz"}));
+   days(m,3).forEach(d=>mv({t:"g",f:d,imp:between(15,60),c:C("Ocio"),cta:b,con:["Restaurante","Cine","Escapada"][Math.floor(rnd()*3)]}));
+   if(m<tm)mv({t:"tr",f:m+"-28",imp:200,cta:b,cta2:s,con:"Ahorro del mes"})});
+  mv({t:"g",f:fAddD(t,-2),imp:340,c:C("Transporte"),cta:b,con:"Seguro del coche",est:"pend",vto:fAddD(t,9)});
+  F0.cats.find(c=>c.n==="Comida").pres=380;F0.cats.find(c=>c.n==="Ocio").pres=150;F0.cats.find(c=>c.n==="Transporte").pres=190}
+ if(per==="aut"){const b=acc("Cuenta del negocio","banco",1900),s=acc("Hucha de impuestos","ahorro",900);
+  rec("g","Cuota de autónomos","Cuota de autónomos",294,28,b);rec("g","Adobe y Google Workspace","Software y suscripciones",48,6,b,{iva:21});rec("g","Gestoría","Gestoría",60,5,b,{iva:21});rec("g","Fibra y móvil","Teléfono e internet",45,9,b,{iva:21});
+  const cli=["Estudio Norte","Clínica Ávila","Panadería Sol","Hotel Brisa","Academia Lince"];let nf=1;
+  rec("g","Coworking","Otros gastos",160,2,b,{iva:21});
+  months.forEach((m,k)=>{if(m<tm)mv({t:"tr",f:m+"-27",imp:200,cta:b,cta2:s,con:"Apartar para impuestos"});days(m,2).forEach(d=>{const base=between(700,1400);mv({t:"i",f:d,base,iva:21,irpf:15,c:C("Facturación"),cta:b,con:`Factura ${m.slice(0,4)}-${String(nf++).padStart(3,"0")}`,ter:cli[Math.floor(rnd()*5)]})});
+   days(m,2).forEach(d=>mv({t:"g",f:d,base:between(18,55),iva:21,c:C("Desplazamientos"),cta:b,con:["Gasolina","Parking","Tren"][Math.floor(rnd()*3)]}));
+   if(k===5)mv({t:"g",f:days(m,1)[0],base:420,iva:21,c:C("Material y equipo"),cta:b,con:"Monitor y teclado"})});
+  mv({t:"i",f:fAddD(t,-38),base:1200,iva:21,irpf:15,c:C("Facturación"),cta:b,con:`Factura ${tm.slice(0,4)}-${String(nf++).padStart(3,"0")}`,ter:"Hotel Brisa",est:"pend",vto:fAddD(t,-8)});
+  mv({t:"i",f:fAddD(t,-5),base:860,iva:21,irpf:15,c:C("Facturación"),cta:b,con:`Factura ${tm.slice(0,4)}-${String(nf++).padStart(3,"0")}`,ter:"Clínica Ávila",est:"pend",vto:fAddD(t,25)});
+  F0.cats.find(c=>c.n==="Desplazamientos").pres=120}
+ if(per==="emp"){const b=acc("Banco","banco",18500),c2=acc("Caja","efectivo",300);
+  rec("g","Nóminas","Nóminas",6200,28,b);rec("g","Seguros sociales","Seguridad Social",2050,30,b);rec("g","Alquiler del local","Alquiler",1500,1,b,{iva:21});rec("g","Software de gestión","Software",150,4,b,{iva:21});rec("g","Asesoría","Gestoría",220,5,b,{iva:21});
+  const cli=["Grupo Ibérica","Talleres Ruiz","Hostal Mar","Farmacia Centro"],prov=["Distribuciones Gómez","Papelería Luna","Suministros Este"];
+  months.forEach((m,k)=>{days(m,4).forEach(d=>mv({t:"i",f:d,base:between(2200,4200),iva:21,c:C(rnd()<.6?"Ventas":"Servicios"),cta:b,con:"Factura",ter:cli[Math.floor(rnd()*4)]}));
+   days(m,2).forEach(d=>mv({t:"g",f:d,base:between(900,2100),iva:21,c:C("Proveedores"),cta:b,con:"Compra de material",ter:prov[Math.floor(rnd()*3)]}));
+   days(m,1).forEach(d=>mv({t:"g",f:d,base:between(220,360),iva:21,c:C("Suministros"),cta:b,con:"Luz y agua"}));days(m,1).forEach(d=>mv({t:"g",f:d,base:between(300,k===5?1100:600),iva:21,c:C("Marketing"),cta:b,con:"Campaña online"}))});
+  mv({t:"i",f:fAddD(t,-40),base:3800,iva:21,c:C("Ventas"),cta:b,con:"Factura pedido grande",ter:"Grupo Ibérica",est:"pend",vto:fAddD(t,-10)});mv({t:"i",f:fAddD(t,-3),base:2600,iva:21,c:C("Servicios"),cta:b,con:"Factura mantenimiento",ter:"Hostal Mar",est:"pend",vto:fAddD(t,27)});
+  mv({t:"g",f:fAddD(t,-4),base:1900,iva:21,c:C("Proveedores"),cta:b,con:"Pedido de temporada",ter:"Distribuciones Gómez",est:"pend",vto:fAddD(t,6)});
+  F0.cats.find(c=>c.n==="Marketing").pres=700;F0.cats.find(c=>c.n==="Suministros").pres=350}
+ const keep=S.fin;S.fin=normFin(F0);finRecGen();const out=S.fin;S.fin=keep;return out}
 function normalize(d){
  if(!d||typeof d!=="object"||!Array.isArray(d.subjects))return null;
  const arr=x=>Array.isArray(x)?x:[], str=x=>String(x??"");
- return {profile:normProfile(d),pro:d.pro&&typeof d.pro==="object"?d.pro:null,name:str(d.name),ejemplo:!!d.ejemplo,onboarded:d.onboarded??!d.ejemplo,goal:Math.min(600,Math.max(5,+d.goal||50)),lastBackup:str(d.lastBackup),
+ return {profile:normProfile(d),pro:d.pro&&typeof d.pro==="object"?d.pro:null,fin:normFin(d.fin),name:str(d.name),ejemplo:!!d.ejemplo,onboarded:d.onboarded??!d.ejemplo,goal:Math.min(600,Math.max(5,+d.goal||50)),lastBackup:str(d.lastBackup),
   studyDays:[...new Set(arr(d.studyDays).map(str).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)))],
   minutes:Object.fromEntries(Object.entries(d.minutes&&typeof d.minutes==="object"?d.minutes:{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&+v>0).map(([k,v])=>[k,Math.min(1440,Math.round(+v))])),
   subjects:arr(d.subjects).map(s=>({id:sid(s.id),name:str(s.name)||"Asignatura",area:str(s.area).slice(0,40)||"Otra",topics:arr(s.topics).map(t=>({id:sid(t.id),t:str(t.t),n:str(t.n),h:str(t.h),s:STATUS.includes(t.s)?t.s:"pendiente"}))})),
@@ -1351,7 +1819,7 @@ if(!S)S=emptyState();
 let DEMO=false, REAL=null;
 /* WZB: la bienvenida en curso cuando se ve el ejemplo desde su último paso (aún no se guarda nada) */
 let WZB=null,DEMO_PROF=null;
-function enterDemo(prof){if(DEMO)return;flushNote();if(prof)DEMO_PROF=prof;const pf=(WZB&&DEMO_PROF)||REAL_PROF();REAL=S;S=sample0(pf);S.name=(WZB&&WZB.name)||REAL.name;S.theme=REAL.theme;S.onboarded=true;S.profile=pf;if(WZB)buildNav();if(pf.mode==="personal"){S.pro=PRO.sample();PRO.setTab("hoy")}DEMO=true;R=null;go("hoy")}
+function enterDemo(prof){if(DEMO)return;flushNote();if(prof)DEMO_PROF=prof;const pf=(WZB&&DEMO_PROF)||REAL_PROF();REAL=S;S=sample0(pf);S.name=(WZB&&WZB.name)||REAL.name;S.theme=REAL.theme;S.onboarded=true;S.profile=pf;if(WZB)buildNav();if(pf.mode==="personal"){S.pro=PRO.sample();PRO.setTab("hoy")}S.fin=finSample(pf.mode==="personal"?(pf.clientes!==false?"aut":"asa"):"est");FV.tab="res";DEMO=true;R=null;go("hoy")}
 function exitDemo(silent){if(!DEMO)return;S=REAL;REAL=null;DEMO=false;R=null;
  if(WZB){if(silent)return;W=WZB;WZB=null;DEMO_PROF=null;buildNav();app.hidden=true;gate.hidden=false;return paintWizard()}
  if(!silent)go("hoy")}
@@ -1389,6 +1857,10 @@ function mergeState(remote,local){
  for(const k of ["links","events","cards","routine","holidays","hitos"]){const have=byId(local[k]);remote[k].forEach(x=>{if(!have.has(x.id))local[k].push(x)})}
  remote.subjects.forEach(rs=>{const ls=local.subjects.find(x=>x.id===rs.id)||local.subjects.find(x=>x.name===rs.name);
   if(!ls)local.subjects.push(rs);else{const have=byId(ls.topics);rs.topics.forEach(t=>{if(!have.has(t.id))ls.topics.push(t)})}});
+ if(remote.fin&&!local.fin)local.fin=remote.fin;
+ else if(remote.fin&&local.fin){for(const k of ["cuentas","cats","movs","recs"]){const have=byId(local.fin[k]);remote.fin[k].forEach(x=>{if(!have.has(x.id))local.fin[k].push(x)})}
+  const seen=new Set();local.fin.movs=local.fin.movs.filter(m=>{if(!m.rec)return true;const k=m.rec+"|"+m.f;if(seen.has(k))return false;seen.add(k);return true});
+  local.fin.recs.forEach(r=>{const o=remote.fin.recs.find(x=>x.id===r.id);if(o&&o.ult>r.ult)r.ult=o.ult})}
  for(const k in remote.hitoMeta)if(!local.hitoMeta[k])local.hitoMeta[k]=remote.hitoMeta[k];
  local.studyDays=[...new Set([...local.studyDays,...remote.studyDays])];
  for(const k in remote.minutes)local.minutes[k]=Math.max(local.minutes[k]||0,remote.minutes[k]);
@@ -1436,6 +1908,7 @@ const $=s=>document.querySelector(s), main=$("#main");
 /* Iconos de línea y menú: la misma lista sirve para el cajón de escritorio y las pestañas del teléfono */
 const IC={hoy:'<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/>',temas:'<path d="M12 6c-2-1.5-5-1.5-8 0v12c3-1.5 6-1.5 8 0 2-1.5 5-1.5 8 0V6c-3-1.5-6-1.5-8 0Z"/><path d="M12 6v12"/>',fichas:'<rect x="4" y="8" width="13" height="10" rx="2"/><path d="M8 5h10a2 2 0 0 1 2 2v8"/>',eventos:'<path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="17" r="1.2"/>',calendario:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',enlaces:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',cv:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',ayuda:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 1.9"/><path d="M12 16.7h.01"/>',notas:'<path d="M7 3h10v18H7z"/><path d="m10 9 1.5 1.5L14.5 8M10 15h4.5"/>',hitos:'<path d="M3 20h18M5 20v-9M9.5 20v-9M14.5 20v-9M19 20v-9M3 11l9-6 9 6z"/>',ojo:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>',ojono:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/>',mas:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',salir:'<path d="M10 5H6v14h4"/><path d="M14 8l4 4-4 4M18 12H9"/>',clientes:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.6-.4 4.6 1.2 5 4.3"/>',tareas:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>',notasp:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/>',horas:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>'};
 const ico=k=>`<svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+IC.fin='<path d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4h-11A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H19a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H6.5"/><path d="M16 13.5h.01"/>';
 /* Añade a cada campo de contraseña un botón para verla u ocultarla */
 function pwToggles(root){root.querySelectorAll('input[type="password"]').forEach(inp=>{
  const w=document.createElement("span");w.className="pw";inp.before(w);w.append(inp);
@@ -1446,10 +1919,10 @@ function pwToggles(root){root.querySelectorAll('input[type="password"]').forEach
    En el teléfono, lo de MORE vive detrás de la pestaña «Más» */
 let MORE=[];
 function navItems(){const cli=!S.profile||S.profile.clientes!==false;
- if(isPersonal())return [["pro:hoy","Hoy","hoy"],["pro:cal","Calendario","calendario"],...(cli?[["pro:clientes","Clientes","clientes"]]:[]),["pro:tareas","Tareas","tareas"],["pro:notas","Notas","notasp"],...(cli?[["pro:horas","Horas","horas"]]:[]),["cv","Currículum","cv"],["ayuda","Ayuda","ayuda"],["ajustes","Ajustes","ajustes"]];
- return [["hoy","Hoy","hoy"],["temas","Temas","temas","c-temas"],["fichas","Fichas","fichas","c-fichas"],["notas","Calificaciones","notas"],["eventos","Agenda","eventos","c-eventos"],["calendario","Calendario","calendario"],...(showHitos()?[["hitos","Hitos","hitos"]]:[]),["enlaces","Enlaces","enlaces","c-enlaces"],["ayuda","Ayuda","ayuda"],["ajustes","Ajustes","ajustes"]]}
+ if(isPersonal())return [["pro:hoy","Hoy","hoy"],["pro:cal","Calendario","calendario"],...(cli?[["pro:clientes","Clientes","clientes"]]:[]),["pro:tareas","Tareas","tareas"],["pro:notas","Notas","notasp"],...(cli?[["pro:horas","Horas","horas"]]:[]),["fin","Finanzas","fin"],["cv","Currículum","cv"],["ayuda","Ayuda","ayuda"],["ajustes","Ajustes","ajustes"]];
+ return [["hoy","Hoy","hoy"],["temas","Temas","temas","c-temas"],["fichas","Fichas","fichas","c-fichas"],["notas","Calificaciones","notas"],["fin","Finanzas","fin"],["eventos","Agenda","eventos","c-eventos"],["calendario","Calendario","calendario"],...(showHitos()?[["hitos","Hitos","hitos"]]:[]),["enlaces","Enlaces","enlaces","c-enlaces"],["ayuda","Ayuda","ayuda"],["ajustes","Ajustes","ajustes"]]}
 function buildNav(){applyBrand();const pe=isPersonal(),cli=!S.profile||S.profile.clientes!==false;
- MORE=pe?["pro:notas","pro:horas","cv","ayuda","ajustes"].concat(cli?[]:["pro:tareas"]):["notas","calendario","hitos","enlaces","cv","ayuda","ajustes"];
+ MORE=pe?["pro:notas","pro:horas","fin","cv","ayuda","ajustes"].concat(cli?[]:["pro:tareas"]):["notas","fin","calendario","hitos","enlaces","cv","ayuda","ajustes"];
  $("#nav").innerHTML=navItems().map(([k,l,ic,c])=>{const [v,tab]=k.split(":");
   return `<button data-v="${tab?"pro":v}" ${tab?`data-tab="${tab}"`:""} class="${MORE.includes(k)?"in-more":""}"><span class="nx">${ico(ic)}<span>${l}</span></span>${c?`<span class="count" id="${c}"></span>`:""}</button>`}).join("")
   +`<button id="moreBtn" class="only-more" aria-haspopup="dialog"><span class="nx">${ico("mas")}<span>Más</span></span></button>`;
@@ -1460,7 +1933,7 @@ function buildNav(){applyBrand();const pe=isPersonal(),cli=!S.profile||S.profile
 /* ---------- IDIOMA: la interfaz se pasa al inglés sobre la marcha, texto a texto.
    Lo que escribe ella y el contenido español (hitos, festivos, fuentes, máximas, ejemplo) no está en el diccionario y se queda igual.
    EN: textos exactos. EN_RX: textos con números o nombres dentro. ---------- */
-const EN=/*EN_DICT*/{"Estudios y agenda":"Studies and planner","Tu cuaderno":"Your notebook","Agenda personal":"Personal planner","Te damos la bienvenida":"Welcome","Dos minutos y la web quedará hecha a tu medida. Puedes cambiarlo todo después en Ajustes.":"Two minutes and the site will be tailored to you. You can change everything later in Settings.","¿Cómo te llamas?":"What's your name?","Tu nombre":"Your name","¿Para qué la vas a usar?":"What will you use it for?","Así te enseñamos solo lo que te sirve.":"So we only show you what's useful.","Estudio en la universidad":"I'm at university","Temario, fichas de repaso, exámenes y notas de tu carrera.":"Syllabus, flashcards, exams and grades for your degree.","Estudio Formación Profesional":"I'm doing vocational training (FP)","Módulos, prácticas en empresa y fechas de tu ciclo.":"Modules, work placements and dates for your course.","Uso personal o profesional":"Personal or professional use","Una agenda pro: citas, clientes, tareas, notas y horas.":"A pro planner: appointments, clients, tasks, notes and hours.","Tu trabajo":"Your work","Para preparar tu agenda.":"To set up your planner.","¿A qué te dedicas? (opcional)":"What do you do? (optional)","Ej.: técnico de soporte, fotógrafa, abogado…":"E.g. IT support, photographer, lawyer…","¿Trabajas con clientes?":"Do you work with clients?","Sí":"Yes","No":"No","Fichas de clientes, visitas con parte, horas y facturación.":"Client records, visits with reports, hours and billing.","Solo agenda, tareas y notas.":"Just planner, tasks and notes.","¿Qué carrera estudias?":"What are you studying?","¿Qué ciclo estudias?":"Which FP course are you taking?","Empieza a escribir y elige de la lista. Si no aparece, escríbela tal cual.":"Start typing and pick from the list. If it isn't there, type it as it is.","Carrera o doble grado":"Degree or double degree","Ciclo formativo":"Vocational course","Ej.: Psicología":"E.g. Psychology","Ej.: Desarrollo de Aplicaciones Web":"E.g. Web Application Development","No la tenemos en la lista. ¿De qué rama es?":"It isn't on our list. Which field is it in?","No la tenemos en la lista: usaremos el contenido general de FP.":"It isn't on our list: we'll use the general FP content.","Curso":"Year","¿Dónde vives o estudias?":"Where do you live or study?","Para marcar en el calendario los festivos de tu comunidad.":"To mark your region's public holidays on the calendar.","Comunidad autónoma":"Region","¿Qué quieres conseguir este curso?":"What do you want to achieve this year?","Elige las que quieras. Te lo recordaremos en Hoy.":"Pick as many as you like. We'll remind you in Today.","Aprobar todo":"Pass everything","Subir la media":"Raise my average","Preparar el TFG o el proyecto final":"Prepare my final project","Organizarme mejor":"Get better organised","Conseguir prácticas o trabajo":"Get a placement or a job","Todo listo":"All set","Tu agenda está preparada: citas, clientes, tareas, notas y horas.":"Your planner is ready: appointments, clients, tasks, notes and hours.","Estudios":"Studies","Festivos":"Holidays","Metas":"Goals","Uso":"Use","A qué te dedicas":"What you do","Clientes":"Clients","Agenda personal o profesional":"Personal or professional planner","Prefiero ver antes un ejemplo":"I'd rather see an example first","Atrás":"Back","Guardar cambios":"Save changes","Elige una opción.":"Choose an option.","Escribe tu carrera.":"Type your degree.","Escribe tu ciclo.":"Type your course.","Tu perfil":"Your profile","Cambiar mi perfil":"Change my profile","Cambiarlo adapta los menús y el contenido. No se borra nada de lo que tienes guardado.":"Changing it adapts the menus and the content. Nothing you've saved is deleted.","Perfil actualizado.":"Profile updated.","Tu agenda está lista. Empieza con «＋ Nuevo».":"Your planner is ready. Start with “＋ New”.","Listo. Empieza creando tu primera asignatura en Temas.":"Done. Start by creating your first subject in Topics.","Tus metas este curso":"Your goals this year","Cambiar":"Change","Idea del día":"Idea of the day","Tareas":"Tasks","Horas":"Hours","Ideas, actas y apuntes rápidos":"Ideas, minutes and quick notes","Tiempo por cliente e importe":"Time per client and amount","Lo que tienes que hacer":"What you need to do","Perfil, apariencia, copias y acceso":"Profile, appearance, backups and access","Artículos, webs y documentos guardados":"Saved articles, websites and documents","Guarda artículos, documentos, webs o vídeos con una nota de por qué te sirven.":"Save articles, documents, websites or videos with a note on why they help.","Tema, autor, concepto, asignatura…":"Topic, author, concept, subject…","examen, resumen":"exam, summary","Esto ya es disciplina.":"That's real discipline.","Agenda personal: citas, clientes, tareas y notas":"Personal planner: appointments, clients, tasks and notes","No se borran nunca: tus hitos y sus notas, tu perfil, tu nombre, tu apariencia y tu acceso.":"Never deleted: your milestones and their notes, your profile, your name, your appearance and your access.","Los festivos de tu comunidad autónoma ya vienen marcados en rojo.":"Your region's public holidays are already marked in red.","＋ Nuevo":"＋ New","Buscar en la agenda…":"Search the planner…","Mi ruta de hoy":"Today's route","Agenda despejada":"Clear schedule","Programar una visita":"Schedule a visit","Nueva tarea para hoy y pulsa Intro":"New task for today, then press Enter","Ver todas":"See all","Nada para hoy.":"Nothing for today.","Próximos 7 días":"Next 7 days","Ver calendario":"See calendar","Semana libre.":"Free week.","Guardar nota":"Save note","Nota completa":"Full note","Aún no tienes notas.":"You have no notes yet.","Apunta algo rápido… La primera línea será el título.":"Jot something down… The first line becomes the title.","Incidencias abiertas":"Open tickets","citas hoy":"appointments today","cita hoy":"appointment today","tareas para hoy":"tasks for today","horas este mes":"hours this month","Con clientes":"With clients","Ninguna atrasada":"None overdue","Todo resuelto":"All resolved","Día libre":"Free day","Todas hechas":"All done","Visita de soporte":"Support visit","Reunión con cliente":"Client meeting","Llamada":"Call","Evento":"Event","Tarea":"Task","Nota":"Note","Cliente":"Client","Con parte, firma y nº de incidencia":"With report, signature and ticket number","Con acta y próximos pasos":"With minutes and next steps","Para un cliente":"For a client","Cualquier otra cita":"Any other appointment","Algo que hacer, con o sin fecha":"Something to do, with or without a date","Una idea o un apunte rápido":"An idea or a quick note","Ficha con teléfono y dirección":"Record with phone and address","Día":"Day","Semana":"Week","Mes":"Month","Lista":"List","Todos los clientes":"All clients","Nuevo cliente":"New client","Todos los clientes ←":"All clients ←","Llamar":"Call","Cómo llegar":"Directions","Empezar visita":"Start visit","Empezar reunión":"Start meeting","Terminar":"Finish","Parte":"Report","Acta":"Minutes","Abrir":"Open","Confirma tu correo":"Confirm your email","Te hemos enviado un enlace a":"We've sent a link to",". Ábrelo y tu cuenta quedará lista.":". Open it and your account will be ready.","Puede tardar un par de minutos.":"It may take a couple of minutes.","Si no lo ves, mira en «Spam» o «Promociones».":"If you can't see it, check your Spam or Promotions folder.","El enlace sirve una sola vez.":"The link only works once.","Reenviar el correo":"Resend the email","Ya lo he confirmado: entrar":"I've confirmed it: sign in","Correo reenviado. Mira tu bandeja de entrada.":"Email resent. Check your inbox.","Correo confirmado. Te damos la bienvenida a Digesto.":"Email confirmed. Welcome to Digesto.","Ese enlace ha caducado o ya se usó. Si aún no has confirmado tu correo, entra con tu contraseña y podrás pedir otro.":"That link has expired or was already used. If you haven't confirmed your email yet, sign in with your password and you can request another.","Mantenimiento":"Maintenance","Aviso":"Notice","Urgente":"Urgent","Entendido":"Got it",
+const EN=/*EN_DICT*/{"Finanzas":"Finances","Ingresos, gastos y previsión":"Income, expenses and forecast","Tu dinero, claro":"Your money, clearly","Tu negocio, en cifras":"Your business in numbers","Lo que entra, lo que sale, lo que queda y lo que viene.":"What comes in, what goes out, what is left and what is coming.","Lo que facturas, lo que gastas, lo que te deben y lo que es de Hacienda.":"What you invoice, what you spend, what you are owed and what belongs to the tax office.","Transferencia":"Transfer","＋ Gasto":"＋ Expense","＋ Ingreso":"＋ Income","＋ Factura / ingreso":"＋ Invoice / income","Resumen":"Overview","Movimientos":"Transactions","Cuentas":"Accounts","Categorías":"Categories","Categorías y presupuestos":"Categories and budgets","Recurrentes":"Recurring","Trimestre":"Quarter","Ingresado":"Income","Facturado y cobrado":"Invoiced and collected","Gastado":"Spent","Disponible":"Available","Me deben":"Owed to me","Debo pagar":"To pay","Gasto que más sube":"Fastest-rising expense","Beneficio":"Profit","Ahorro":"Savings","Previsión a fin de mes":"Month-end forecast","Lo que es tuyo":"What is really yours","este mes":"this month","este trimestre":"this quarter","este año":"this year","Ingresos y gastos":"Income and expenses","últimos 6 meses":"last 6 months","Previsión de saldo":"Balance forecast","próximos 6 meses":"next 6 months","Últimos movimientos":"Latest transactions","Ver todos":"See all","Avisos":"Alerts","Salud financiera":"Financial health","¿En qué se va?":"Where does it go?","Tasa de ahorro":"Savings rate","Margen":"Margin","Colchón":"Safety cushion","Presupuestos":"Budgets","Transferencias":"Transfers","Pendientes":"Pending","Exportar CSV":"Export CSV","Todos los meses":"All months","Cobrado":"Collected","Pagado":"Paid","＋ Cuenta":"＋ Account","＋ Categoría":"＋ Category","＋ Recurrente":"＋ Recurring","Impuestos del trimestre":"Taxes this quarter","IVA repercutido":"VAT charged","IVA soportado":"VAT paid","Conviene apartar":"Set aside","Pon en orden tu dinero":"Get your money in order","Crear mi panel":"Create my dashboard","Por cuenta ajena":"Employee","Autónomo":"Self-employed","Empresa":"Company","Ajustes de finanzas":"Finance settings","Nuevo gasto":"New expense","Nuevo ingreso":"New income","Nueva transferencia":"New transfer","Nueva factura o ingreso":"New invoice or income","Nuevo recurrente":"New recurring item","Nueva cuenta":"New account","Nueva categoría":"New category","Concepto":"Description","Importe, €":"Amount, €","Vence el":"Due on","Sin categoría":"No category","Transferencia entre cuentas":"Transfer between accounts","Aún no lo he cobrado":"Not collected yet","Aún no lo he pagado":"Not paid yet","Cliente":"Client","Proveedor":"Supplier","De quién":"From","A quién":"To","Base imponible, €":"Tax base, €","IVA, %":"VAT, %","Retención IRPF, %":"Income tax withholding, %","Desde la cuenta":"From account","A la cuenta":"To account","Día del mes":"Day of the month","Desde":"From","Saldo inicial, €":"Opening balance, €","Presupuesto al mes, €":"Monthly budget, €","Gastos":"Expenses","Ingresos":"Income","Estudios y agenda":"Studies and planner","Tu cuaderno":"Your notebook","Agenda personal":"Personal planner","Te damos la bienvenida":"Welcome","Dos minutos y la web quedará hecha a tu medida. Puedes cambiarlo todo después en Ajustes.":"Two minutes and the site will be tailored to you. You can change everything later in Settings.","¿Cómo te llamas?":"What's your name?","Tu nombre":"Your name","¿Para qué la vas a usar?":"What will you use it for?","Así te enseñamos solo lo que te sirve.":"So we only show you what's useful.","Estudio en la universidad":"I'm at university","Temario, fichas de repaso, exámenes y notas de tu carrera.":"Syllabus, flashcards, exams and grades for your degree.","Estudio Formación Profesional":"I'm doing vocational training (FP)","Módulos, prácticas en empresa y fechas de tu ciclo.":"Modules, work placements and dates for your course.","Uso personal o profesional":"Personal or professional use","Una agenda pro: citas, clientes, tareas, notas y horas.":"A pro planner: appointments, clients, tasks, notes and hours.","Tu trabajo":"Your work","Para preparar tu agenda.":"To set up your planner.","¿A qué te dedicas? (opcional)":"What do you do? (optional)","Ej.: técnico de soporte, fotógrafa, abogado…":"E.g. IT support, photographer, lawyer…","¿Trabajas con clientes?":"Do you work with clients?","Sí":"Yes","No":"No","Fichas de clientes, visitas con parte, horas y facturación.":"Client records, visits with reports, hours and billing.","Solo agenda, tareas y notas.":"Just planner, tasks and notes.","¿Qué carrera estudias?":"What are you studying?","¿Qué ciclo estudias?":"Which FP course are you taking?","Empieza a escribir y elige de la lista. Si no aparece, escríbela tal cual.":"Start typing and pick from the list. If it isn't there, type it as it is.","Carrera o doble grado":"Degree or double degree","Ciclo formativo":"Vocational course","Ej.: Psicología":"E.g. Psychology","Ej.: Desarrollo de Aplicaciones Web":"E.g. Web Application Development","No la tenemos en la lista. ¿De qué rama es?":"It isn't on our list. Which field is it in?","No la tenemos en la lista: usaremos el contenido general de FP.":"It isn't on our list: we'll use the general FP content.","Curso":"Year","¿Dónde vives o estudias?":"Where do you live or study?","Para marcar en el calendario los festivos de tu comunidad.":"To mark your region's public holidays on the calendar.","Comunidad autónoma":"Region","¿Qué quieres conseguir este curso?":"What do you want to achieve this year?","Elige las que quieras. Te lo recordaremos en Hoy.":"Pick as many as you like. We'll remind you in Today.","Aprobar todo":"Pass everything","Subir la media":"Raise my average","Preparar el TFG o el proyecto final":"Prepare my final project","Organizarme mejor":"Get better organised","Conseguir prácticas o trabajo":"Get a placement or a job","Todo listo":"All set","Tu agenda está preparada: citas, clientes, tareas, notas y horas.":"Your planner is ready: appointments, clients, tasks, notes and hours.","Estudios":"Studies","Festivos":"Holidays","Metas":"Goals","Uso":"Use","A qué te dedicas":"What you do","Clientes":"Clients","Agenda personal o profesional":"Personal or professional planner","Prefiero ver antes un ejemplo":"I'd rather see an example first","Atrás":"Back","Guardar cambios":"Save changes","Elige una opción.":"Choose an option.","Escribe tu carrera.":"Type your degree.","Escribe tu ciclo.":"Type your course.","Tu perfil":"Your profile","Cambiar mi perfil":"Change my profile","Cambiarlo adapta los menús y el contenido. No se borra nada de lo que tienes guardado.":"Changing it adapts the menus and the content. Nothing you've saved is deleted.","Perfil actualizado.":"Profile updated.","Tu agenda está lista. Empieza con «＋ Nuevo».":"Your planner is ready. Start with “＋ New”.","Listo. Empieza creando tu primera asignatura en Temas.":"Done. Start by creating your first subject in Topics.","Tus metas este curso":"Your goals this year","Cambiar":"Change","Idea del día":"Idea of the day","Tareas":"Tasks","Horas":"Hours","Ideas, actas y apuntes rápidos":"Ideas, minutes and quick notes","Tiempo por cliente e importe":"Time per client and amount","Lo que tienes que hacer":"What you need to do","Perfil, apariencia, copias y acceso":"Profile, appearance, backups and access","Artículos, webs y documentos guardados":"Saved articles, websites and documents","Guarda artículos, documentos, webs o vídeos con una nota de por qué te sirven.":"Save articles, documents, websites or videos with a note on why they help.","Tema, autor, concepto, asignatura…":"Topic, author, concept, subject…","examen, resumen":"exam, summary","Esto ya es disciplina.":"That's real discipline.","Agenda personal: citas, clientes, tareas y notas":"Personal planner: appointments, clients, tasks and notes","No se borran nunca: tus hitos y sus notas, tu perfil, tu nombre, tu apariencia y tu acceso.":"Never deleted: your milestones and their notes, your profile, your name, your appearance and your access.","Los festivos de tu comunidad autónoma ya vienen marcados en rojo.":"Your region's public holidays are already marked in red.","＋ Nuevo":"＋ New","Buscar en la agenda…":"Search the planner…","Mi ruta de hoy":"Today's route","Agenda despejada":"Clear schedule","Programar una visita":"Schedule a visit","Nueva tarea para hoy y pulsa Intro":"New task for today, then press Enter","Ver todas":"See all","Nada para hoy.":"Nothing for today.","Próximos 7 días":"Next 7 days","Ver calendario":"See calendar","Semana libre.":"Free week.","Guardar nota":"Save note","Nota completa":"Full note","Aún no tienes notas.":"You have no notes yet.","Apunta algo rápido… La primera línea será el título.":"Jot something down… The first line becomes the title.","Incidencias abiertas":"Open tickets","citas hoy":"appointments today","cita hoy":"appointment today","tareas para hoy":"tasks for today","horas este mes":"hours this month","Con clientes":"With clients","Ninguna atrasada":"None overdue","Todo resuelto":"All resolved","Día libre":"Free day","Todas hechas":"All done","Visita de soporte":"Support visit","Reunión con cliente":"Client meeting","Llamada":"Call","Evento":"Event","Tarea":"Task","Nota":"Note","Cliente":"Client","Con parte, firma y nº de incidencia":"With report, signature and ticket number","Con acta y próximos pasos":"With minutes and next steps","Para un cliente":"For a client","Cualquier otra cita":"Any other appointment","Algo que hacer, con o sin fecha":"Something to do, with or without a date","Una idea o un apunte rápido":"An idea or a quick note","Ficha con teléfono y dirección":"Record with phone and address","Día":"Day","Semana":"Week","Mes":"Month","Lista":"List","Todos los clientes":"All clients","Nuevo cliente":"New client","Todos los clientes ←":"All clients ←","Llamar":"Call","Cómo llegar":"Directions","Empezar visita":"Start visit","Empezar reunión":"Start meeting","Terminar":"Finish","Parte":"Report","Acta":"Minutes","Abrir":"Open","Confirma tu correo":"Confirm your email","Te hemos enviado un enlace a":"We've sent a link to",". Ábrelo y tu cuenta quedará lista.":". Open it and your account will be ready.","Puede tardar un par de minutos.":"It may take a couple of minutes.","Si no lo ves, mira en «Spam» o «Promociones».":"If you can't see it, check your Spam or Promotions folder.","El enlace sirve una sola vez.":"The link only works once.","Reenviar el correo":"Resend the email","Ya lo he confirmado: entrar":"I've confirmed it: sign in","Correo reenviado. Mira tu bandeja de entrada.":"Email resent. Check your inbox.","Correo confirmado. Te damos la bienvenida a Digesto.":"Email confirmed. Welcome to Digesto.","Ese enlace ha caducado o ya se usó. Si aún no has confirmado tu correo, entra con tu contraseña y podrás pedir otro.":"That link has expired or was already used. If you haven't confirmed your email yet, sign in with your password and you can request another.","Mantenimiento":"Maintenance","Aviso":"Notice","Urgente":"Urgent","Entendido":"Got it",
 "Hoy":"Today","Temas":"Topics","Fichas":"Flashcards","Calificaciones":"Grades","Agenda":"Planner","Calendario":"Calendar","Hitos":"Milestones","Enlaces":"Links","Ayuda":"Help","Ajustes":"Settings","Administración":"Admin","Más":"More",
 "Tu cuaderno se guarda cifrado en este navegador.":"Your notebook is stored encrypted in this browser.","Cerrar sesión":"Sign out","Acceso a Digesto":"Sign in to Digesto",
 "Ver la contraseña":"Show password","Ocultar la contraseña":"Hide password","Abrir menú":"Open menu","Cerrar menú":"Close menu","Ir a la página principal":"Go to the home page","Página principal":"Home page","Secciones":"Sections","Ir al temporizador":"Go to the timer","Avisos":"Notifications","Buscar":"Search","Ayuda de esta pantalla":"Help for this screen",
@@ -2142,6 +2615,7 @@ const HELP=[
 ["ajustes","Ajustes","ajustes","Tu apariencia, tus copias y tu acceso.",["Elige entre cuatro apariencias: oscuro, claro, rosa y gamer.","Cambia tu nombre y tu objetivo de minutos al día.","«Descargar archivo» guarda una copia de todo. Hazla de vez en cuando.","«Elegir qué borrar» sirve para empezar un curso nuevo. Tus hitos, tu nombre y tu acceso no se borran.","«Ver el ejemplo» enseña Digesto lleno con datos de muestra, sin guardar nada."]]
 ];
 HELP.push(
+["fin","Finanzas","fin","Tu dinero o tu negocio: lo que entra, lo que sale, lo que queda y lo que viene.",["La primera vez eliges perfil (estudiante, cuenta ajena, autónomo o empresa) y tu cuenta con el saldo de hoy.","Apunta cada ingreso o gasto con «＋ Ingreso» o «＋ Gasto». Si aún no lo has cobrado o pagado, márcalo como pendiente: irá a «Me deben» o «Debo pagar».","Nómina, alquiler, cuotas y suscripciones van en Recurrentes: se apuntan solos cada mes.","En Categorías pon un presupuesto al mes y te avisará al 80 % y al pasarlo.","Autónomo y empresa: escribe la base y el IVA (y el IRPF) y calcula el total. El panel estima el IVA del trimestre y lo que conviene apartar; confírmalo con tu gestoría.","«Exportar CSV» descarga los movimientos para Excel o tu gestoría."]],
 ["pro-hoy","Hoy","pro:hoy","Tu agenda de un vistazo.",["Arriba, cuatro cifras: citas de hoy, tareas, incidencias abiertas y horas del mes. Tócalas para ir a cada sección.","La tarjeta grande es lo que toca ahora o lo siguiente, con botones para llamar, ir y empezar.","Debajo, el día en orden y los próximos siete días. A la derecha, tareas, incidencias y notas."]],
 ["pro-cal","Calendario","pro:cal","Tus citas por día, semana, mes o lista.",["Toca una hora vacía de la vista de día o semana para crear una cita ahí.","Filtra por cliente con el desplegable.","En el lateral: el mes pequeño, las categorías (toca para ocultarlas) y las herramientas: exportar al móvil, copias y plantillas."]],
 ["pro-clientes","Clientes","pro:clientes","La ficha de cada cliente con todo lo suyo.",["Crea un cliente con «＋ Nuevo → Cliente».","En su página: llamar, correo, cómo llegar, próximas citas, historial, tareas, horas y equipos.","No guardes contraseñas en las notas: usa un gestor de contraseñas."]],
@@ -2149,8 +2623,8 @@ HELP.push(
 ["pro-notas","Notas","pro:notas","Ideas, actas y apuntes rápidos.",["Escribe en la tarjeta de Notas de Hoy: la primera línea es el título.","Fija arriba las importantes.","El buscador de la agenda también busca en tus notas."]],
 ["pro-horas","Horas","pro:horas","Tiempo por cliente y mes, con kilómetros e importe.",["Las horas salen de la llegada y la salida de cada parte, o de la hora de la cita.","Pon tu tarifa por hora y por kilómetro para ver el importe a facturar.","«Exportar a Excel» descarga el detalle del mes."]],
 ["pro-visitas","Visitas y partes","pro:hoy","Cómo registrar una visita de principio a fin.",["Créala con «＋ Nuevo → Visita de soporte»: cliente, fecha y hora. El parte se rellena el día de la visita.","Al llegar, «Empezar visita» apunta la hora y pone el cronómetro. Al acabar, «Terminar» abre el parte.","Problema, diagnóstico, solución, material, estado, lista de comprobación y firma del cliente. Después, «Guardar e imprimir el parte»."]]);
-const helpList=()=>isPersonal()?[...HELP.filter(h=>h[0].startsWith("pro-")),...HELP.filter(h=>["cv","ajustes"].includes(h[0]))]:HELP.filter(h=>!h[0].startsWith("pro-")&&(h[0]!=="hitos"||showHitos()));
-const HELP_FOR={hoy:"hoy",temas:"temas",asig:"temas",tema:"apuntes",fichas:"fichas",notas:"notas",eventos:"agenda",calendario:"calendario",hitos:"hitos",hito:"hitos",enlaces:"enlaces",cv:"cv",buscar:"buscar",ajustes:"ajustes"};
+const helpList=()=>isPersonal()?[...HELP.filter(h=>h[0].startsWith("pro-")),...HELP.filter(h=>["fin","cv","ajustes"].includes(h[0]))]:HELP.filter(h=>!h[0].startsWith("pro-")&&(h[0]!=="hitos"||showHitos()));
+const HELP_FOR={hoy:"hoy",temas:"temas",asig:"temas",tema:"apuntes",fichas:"fichas",notas:"notas",eventos:"agenda",calendario:"calendario",hitos:"hitos",hito:"hitos",enlaces:"enlaces",cv:"cv",buscar:"buscar",ajustes:"ajustes",fin:"fin"};
 const HELP_TIPS=["En el ordenador, Ctrl + K o la tecla / abren el buscador.","En el repaso de fichas, la tecla 1 es «No la sabía» y la 2 es «La sabía».","En los apuntes, Ctrl + B pone negrita y Ctrl + I, cursiva.","La balanza de arriba lleva siempre a Hoy.","El botón «?» de arriba abre la ayuda de la pantalla en la que estás.","Lo que creas desde la página de una asignatura ya sale con esa asignatura puesta.","En el teléfono, las tarjetas de aviso de Hoy se pasan de lado con el dedo.","Si una fecha coincide con un hito, verás «Tal día como hoy» en la portada.","En el ordenador, el menú se abre con las tres rayas y se cierra solo al elegir.","El botón Atrás del teléfono o del navegador vuelve a la sección anterior.","Al editar un tema puedes subirlo o bajarlo en la lista para dejarlo en el orden del programa."];
 const HELP_METODO=[["Recordar fija más que releer","Intentar responder de memoria es lo que consolida lo aprendido. Por eso las fichas te hacen contestar antes de mirar."],["Repasar espaciado","Es mejor ver algo cinco veces en un mes que cinco veces en una tarde. Digesto separa cada repaso un poco más que el anterior."],["Repartir el temario","Divide lo que queda entre los días que faltan. El «Plan hasta el examen» hace esa cuenta por ti y te dice el ritmo."],["Sesiones cortas con descanso","Veinticinco minutos de atención de verdad rinden más que dos horas a medias. Usa el temporizador y respeta el descanso."],["Apuntes con tus palabras","Copiar no es estudiar. Resume cada tema con tu propia estructura; las plantillas te dan el esqueleto."],["Constancia antes que intensidad","Un poco cada día gana a un atracón la víspera. La racha está para que no rompas la cadena."]];
 function helpFaq(){return [
@@ -2533,7 +3007,7 @@ function cvSkills(){openForm("Competencias",
  `<label class="full" for="f-sk">Separadas por comas<textarea id="f-sk" name="skills" style="min-height:110px" placeholder="Investigación jurídica, Oratoria, Trabajo en equipo…">${esc(S.cv.skills)}</textarea></label>`,
  d=>{S.cv.skills=d.skills})}
 /* Borrado por partes. Los hitos propios y sus notas no figuran: no se borran desde aquí */
-const WIPE=[["curso","Asignaturas, temas y apuntes",1],["fichas","Fichas de repaso",1],["enlaces","Enlaces",1],["agenda","Agenda y horario semanal",1],["cv","Currículum",0],["festivos","Festivos que añadiste",0],["racha","Racha y minutos de estudio",0],["notas","Calificaciones y simulacros",0],["pro","Agenda personal: citas, clientes, tareas y notas",0]];
+const WIPE=[["curso","Asignaturas, temas y apuntes",1],["fichas","Fichas de repaso",1],["enlaces","Enlaces",1],["agenda","Agenda y horario semanal",1],["cv","Currículum",0],["festivos","Festivos que añadiste",0],["racha","Racha y minutos de estudio",0],["notas","Calificaciones y simulacros",0],["pro","Agenda personal: citas, clientes, tareas y notas",0],["fin","Finanzas: cuentas, movimientos y presupuestos",0]];
 function wipeForm(){F.onsubmit=e=>e.preventDefault();
  F.innerHTML=`<h2>¿Qué quieres borrar?</h2><p class="sub" style="margin:0">Vienen marcadas las cosas de un curso. Lo que borres no se puede recuperar sin una copia.</p>
  <div class="wipe">${WIPE.map(([k,l,on])=>`<label for="w-${k}"><input id="w-${k}" type="checkbox" name="${k}" ${on?"checked":""}>${l}</label>`).join("")}</div>
@@ -2552,6 +3026,7 @@ function wipeForm(){F.onsubmit=e=>e.preventDefault();
   if(on("racha")){S.studyDays=[];S.minutes={}}
   if(on("notas")){S.grades=[];S.gradeGoal={};S.mocks=[]}
   if(on("pro"))S.pro=null;
+  if(on("fin"))S.fin=null;
   S.ejemplo=false;S.onboarded=true;save();dlg.close();toast("Borrado: "+sel.map(x=>x[1].toLowerCase()).join(", ")+".");go("hoy")};
  F.querySelectorAll("input").forEach(i=>i.onchange=()=>{const b=$("#wGo");delete b.dataset.sure;b.textContent="Borrar lo marcado"});
  dlg.showModal()}
@@ -3369,9 +3844,9 @@ $("#side").addEventListener("wheel",e=>{if(!menuOpen())return;const a=e.currentT
 $("#home").onclick=()=>go("hoy");
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open")){setMenu(false);$("#burger").focus()}});
 const goKey=k=>{if(k.startsWith("pro:")){PRO.setTab(k.slice(4));go("pro")}else go(k)};
-const V={pro:()=>PRO.mount(),hoy:vHoy,temas:vTemas,fichas:vFichas,enlaces:vEnlaces,tema:vTema,asig:vAsig,buscar:vBuscar,hitos:vHitos,hito:vHito,ayuda:vAyuda,notas:vNotas,eventos:vEventos,calendario:vCalendario,cv:vCV,ajustes:vAjustes};
+const V={pro:()=>PRO.mount(),hoy:vHoy,temas:vTemas,fichas:vFichas,enlaces:vEnlaces,tema:vTema,asig:vAsig,buscar:vBuscar,hitos:vHitos,hito:vHito,ayuda:vAyuda,notas:vNotas,eventos:vEventos,calendario:vCalendario,cv:vCV,ajustes:vAjustes,fin:vFin};
 function render(){if(!V[view])view="hoy";
- if(isPersonal()&&!["pro","cv","ayuda","ajustes"].includes(view)){view="pro";PRO.setTab("hoy")}
+ if(isPersonal()&&!["pro","fin","cv","ayuda","ajustes"].includes(view)){view="pro";PRO.setTab("hoy")}
  if(!isPersonal()&&view==="pro")view="hoy";
  if(fSubj&&!S.subjects.some(s=>s.name===fSubj))fSubj="";
  const curKey=view==="pro"?"pro:"+PRO.tab():view==="tema"||view==="asig"?"temas":view==="hito"?"hitos":view;
@@ -3387,8 +3862,8 @@ let DAY=today();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&OPEN&&today()!==DAY&&!dlg.open&&view!=="tema")render()});
 function openMore(){F.onsubmit=e=>e.preventDefault();
  const cli=!S.profile||S.profile.clientes!==false;
- const L=isPersonal()?[["pro:notas","Notas","Ideas, actas y apuntes rápidos","notasp"],...(cli?[["pro:horas","Horas","Tiempo por cliente e importe","horas"]]:[["pro:tareas","Tareas","Lo que tienes que hacer","tareas"]]),["cv","Currículum","Tu CV en una página","cv"],["ayuda","Ayuda","Cómo se usa cada sección","ayuda"],["ajustes","Ajustes","Perfil, apariencia, copias y acceso","ajustes"]]
-  :[["notas","Calificaciones","Tus notas y lo que necesitas sacar"],["calendario","Calendario","El mes entero, con los festivos"],...(showHitos()?[["hitos","Hitos","Lo que cambió el derecho y el mundo"]]:[]),["enlaces","Enlaces",isDer()?"Sentencias, leyes y artículos guardados":"Artículos, webs y documentos guardados"],["cv","Currículum","Tu CV en una página"],["ayuda","Ayuda","Cómo se usa cada sección"],["ajustes","Ajustes","Perfil, apariencia, copias y acceso"]];
+ const L=isPersonal()?[["pro:notas","Notas","Ideas, actas y apuntes rápidos","notasp"],...(cli?[["pro:horas","Horas","Tiempo por cliente e importe","horas"]]:[["pro:tareas","Tareas","Lo que tienes que hacer","tareas"]]),["fin","Finanzas","Ingresos, gastos y previsión","fin"],["cv","Currículum","Tu CV en una página","cv"],["ayuda","Ayuda","Cómo se usa cada sección","ayuda"],["ajustes","Ajustes","Perfil, apariencia, copias y acceso","ajustes"]]
+  :[["notas","Calificaciones","Tus notas y lo que necesitas sacar"],["fin","Finanzas","Ingresos, gastos y previsión","fin"],["calendario","Calendario","El mes entero, con los festivos"],...(showHitos()?[["hitos","Hitos","Lo que cambió el derecho y el mundo"]]:[]),["enlaces","Enlaces",isDer()?"Sentencias, leyes y artículos guardados":"Artículos, webs y documentos guardados"],["cv","Currículum","Tu CV en una página"],["ayuda","Ayuda","Cómo se usa cada sección"],["ajustes","Ajustes","Perfil, apariencia, copias y acceso"]];
  F.innerHTML=`<h2>Más</h2><div class="mlist">${L.map(([v,l,d,ic])=>`<button type="button" class="mrow" data-mv="${v}">${ico(ic||v)}<span><b>${l}</b><small>${d}</small></span></button>`).join("")}<button type="button" class="mrow danger" id="mOut">${ico("salir")}<span><b>Cerrar sesión</b></span></button></div>
  <div class="form"><div class="actions"><button type="button" class="btn ghost small" id="fcan">Cerrar</button></div></div>`;
  F.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{dlg.close();R=null;goKey(b.dataset.mv)});
