@@ -1761,7 +1761,7 @@ function finMovForm(m,t0){const f=S.fin,biz=finBiz(),c=f.cfg,isNew=!m,t=m?m.t:t0
  openForm(isNew?{i:biz?"Nueva factura o ingreso":"Nuevo ingreso",g:"Nuevo gasto",tr:"Nueva transferencia"}[t]:"Editar "+FT[t].toLowerCase(),
  `<label for="fmT">Tipo<select id="fmT" name="t">${finOpts([["i","Ingreso"],["g","Gasto"],["tr","Transferencia entre cuentas"]],t)}</select></label>
   <label for="fmF">Fecha<input id="fmF" name="f" type="date" required value="${m?m.f:fToday()}"></label>
-  <label class="full" for="fmC">Concepto<input id="fmC" name="con" maxlength="140" value="${esc(m?.con)}" placeholder="${biz?"Ej.: Factura 2026-014 · Diseño web":"Ej.: Compra del súper"}"></label>
+  <label class="full" for="fmC">Concepto<input id="fmC" name="con" maxlength="140" value="${esc(m?.con)}" placeholder=""></label>
   ${biz?`<label class="full fchk" data-sh="i g" for="fmUB"><input id="fmUB" name="ub" type="checkbox" ${usaBase?"checked":""}> Con IVA${c.perfil==="aut"?" e IRPF":""} (calcula el total)</label>
   <label data-sh="i g" data-ub="1" for="fmB">Base imponible, €<input id="fmB" name="base" inputmode="decimal" value="${m&&usaBase?fnumIn(m.base):""}" placeholder="0,00"></label>
   <label data-sh="i g" data-ub="1" for="fmIv">IVA, %<input id="fmIv" name="iva" inputmode="decimal" value="${m?fnumIn(m.iva)||"0":fnumIn(c.iva)||"0"}"></label>
@@ -1785,7 +1785,7 @@ function finMovForm(m,t0){const f=S.fin,biz=finBiz(),c=f.cfg,isNew=!m,t=m?m.t:t0
   const fl=$("#fmAdj")&&$("#fmAdj").files[0];let tgt=nm;if(m){Object.assign(m,{...nm,id:m.id,rec:m.rec,fac:m.fac,by:m.by||nm.by,adj:m.adj||[]});tgt=m}else f.movs.push(nm);
   if(tt!=="tr"&&d.ter)finTerAuto(d.ter,tt);if(fl)finAdjAdd(tgt,fl);
   toast(m?"Guardado.":nm.est==="pend"?(tt==="i"?"Apuntado en «Me deben».":"Apuntado en «Debo pagar»."):"Apuntado.")},
- m?()=>{const i=f.movs.indexOf(m);if(i>=0)f.movs.splice(i,1)}:null);
+ m?()=>{const i=f.movs.indexOf(m);if(i>=0)f.movs.splice(i,1);(m.adj||[]).forEach(finAdjDel)}:null);
  const T=$("#fmT"),cat=$("#fmCat"),ub=$("#fmUB"),pd_=$("#fmP");let lastT=t;
  const fillCat=k=>{const l=catsOf(k);cat.innerHTML=finOpts([["","Sin categoría"],...l],m&&m.t===k?m.c:(l[0]||[""])[0])};
  const calc=()=>{const o=$("#fmTot");if(!o)return;const b=fnum($("#fmB").value),iv=fnum($("#fmIv").value),ir=T.value==="i"?fnum($("#fmIr").value):0,tot=r2(b*(1+iv/100)-b*ir/100);
@@ -1795,6 +1795,7 @@ function finMovForm(m,t0){const f=S.fin,biz=finBiz(),c=f.cfg,isNew=!m,t=m?m.t:t0
   F.querySelectorAll("[data-sh]").forEach(el=>{el.hidden=!el.dataset.sh.split(" ").includes(k)});
   F.querySelectorAll("[data-ub]").forEach(el=>{if(el.dataset.sh&&!el.dataset.sh.split(" ").includes(k))return;el.hidden=(el.dataset.ub==="1")!==u||!!el.dataset.off});
   F.querySelectorAll("[data-pd]").forEach(el=>{if(!el.hidden)el.hidden=!pd_.checked});
+  $("#fmC").placeholder="Ej.: "+(biz?{i:"Factura 2026-014 · Diseño web",g:"Material de oficina",tr:"Traspaso a la cuenta de impuestos"}:{i:"Nómina de diciembre, beca, Bizum de Ana",g:"Compra del súper",tr:"Paso dinero al ahorro"})[k];
   $("#fmAL").textContent=k==="tr"?"Desde la cuenta":"Cuenta";
   $("#fmTerL").textContent=k==="i"?(biz?"Cliente":"De quién"):(biz?"Proveedor":"A quién");
   $("#fmPL").textContent=k==="i"?"Aún no lo he cobrado":"Aún no lo he pagado";
